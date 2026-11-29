@@ -1,0 +1,33 @@
+{
+  "title": "KSBC-RAG: Research Manuscript and Mathematical Foundations",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "Preliminary, non-peer-reviewed manuscript and reproducibility companion. Full KSBC-RAG architecture is proposed; included evidence is retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Draft metadata; author licensing approval pending.",
+  "creators": [
+    {
+      "name": "Sotsial, Bakdaulet",
+      "affiliation": "School of Cybersecurity, Astana IT University, Kazakhstan"
+    }
+  ],
+  "version": "0.1.0",
+  "access_right": "restricted",
+  "access_conditions": "Private preparation pending author approval and licensing confirmation.",
+  "keywords": [
+    "retrieval-augmented generation",
+    "submodular optimization",
+    "educational AI",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Smrbruh/KSBC-RAG",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Nurzhigittt/project-darisai/tree/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

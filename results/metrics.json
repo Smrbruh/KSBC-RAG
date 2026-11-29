@@ -1,0 +1,31 @@
+{
+  "n_queries": 30,
+  "source": "DärisAI, 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc",
+  "methods": {
+    "dense": {
+      "hit_at_4": 0.7,
+      "macro_recall_at_4": 0.4222222222222222,
+      "mrr_at_4": 0.5722222222222222
+    },
+    "lexical": {
+      "hit_at_4": 0.8,
+      "macro_recall_at_4": 0.5077777777777778,
+      "mrr_at_4": 0.7222222222222222
+    },
+    "hybrid": {
+      "hit_at_4": 0.8666666666666667,
+      "macro_recall_at_4": 0.5216666666666666,
+      "mrr_at_4": 0.6222222222222222
+    },
+    "hybrid_no_expansion": {
+      "hit_at_4": 0.6666666666666666,
+      "macro_recall_at_4": 0.4361111111111111,
+      "mrr_at_4": 0.525
+    },
+    "hybrid_temporal": {
+      "hit_at_4": 0.8666666666666667,
+      "macro_recall_at_4": 0.4938888888888889,
+      "mrr_at_4": 0.7
+    }
+  }
+}

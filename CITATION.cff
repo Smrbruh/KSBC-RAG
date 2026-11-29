@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preliminary manuscript and separately credit the DärisAI benchmark."
+type: software
+title: "KSBC-RAG: Research Manuscript and Mathematical Foundations"
+version: 0.1.0
+authors:
+  - family-names: Sotsial
+    given-names: Bakdaulet
+    affiliation: "School of Cybersecurity, Astana IT University, Kazakhstan"
+repository-code: "https://github.com/Smrbruh/KSBC-RAG"
+url: "https://github.com/Smrbruh/KSBC-RAG"
+abstract: "Preliminary, non-peer-reviewed research manuscript, retrospective retrieval metric reanalysis, and a constructed mathematical example. The full KSBC-RAG system is proposed."
+keywords:
+  - retrieval-augmented-generation
+  - submodular-optimization
+  - educational-ai
+  - reproducible-research
+preferred-citation:
+  type: unpublished
+  title: "Beyond Relevance: Knowledge-State-Aware Context Optimization for Signal-Driven Retrieval-Augmented Generation"
+  authors:
+    - family-names: Sotsial
+      given-names: Bakdaulet
+  year: 2026
+  url: "https://github.com/Smrbruh/KSBC-RAG"
+  notes: "Preliminary research manuscript; not peer-reviewed. Group CS-2508. No DOI assigned."

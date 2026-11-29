@@ -1,0 +1,22 @@
+KSBC-RAG licensing scope
+========================
+
+New repository infrastructure (tests, figure generators, packaging scripts,
+workflows and independently written repository documentation) is provided under
+Apache-2.0; see LICENSES/Apache-2.0.txt.
+
+The supplied manuscript and scripts have no license notice in their original
+archive. Author ownership and authority to license these materials have not yet
+been confirmed. Their proposed licenses are CC BY 4.0 for independently owned
+manuscript materials and Apache-2.0 for independently owned code. The enclosed
+license texts do not themselves grant rights to these pending materials.
+
+Pending author confirmation: paper/*, research/original/*,
+experiments/reanalyse.py and experiments/worked_example.py, and derivatives of
+manuscript expression in README.md and docs/assets/*.
+
+Third-party data and derived benchmark figures retain the upstream MIT terms,
+Copyright (c) 2026 DärisAI contributors. See LICENSES/MIT-DarisAI.txt and NOTICE.
+No repository-wide license replaces these third-party terms.
+
+See docs/LICENSING.md for the rights audit and publication gate.

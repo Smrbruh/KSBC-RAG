@@ -1,0 +1,4 @@
+* text=auto eol=lf
+research/original/* -text
+*.pdf binary
+*.png binary

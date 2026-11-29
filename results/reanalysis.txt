@@ -1,0 +1,7 @@
+Method                         Hit@4    Recall@4   MRR@4
+dense                          0.7000     0.4222   0.5722
+lexical                        0.8000     0.5078   0.7222
+hybrid                         0.8667     0.5217   0.6222
+hybrid_no_expansion            0.6667     0.4361   0.5250
+hybrid_temporal                0.8667     0.4939   0.7000
+Split/language counts: {('tune', 'ru'): 10, ('tune', 'en'): 10, ('tune', 'kk'): 0, ('holdout', 'ru'): 0, ('holdout', 'en'): 0, ('holdout', 'kk'): 10}

@@ -1,0 +1,72 @@
+# Reproducibility
+
+Run all commands from the repository root. Core verification uses only the
+Python standard library (Python 3.10–3.14 in CI). No API key, GPU or model download
+is required. These commands recalculate archived rankings, not retrieval inference.
+
+```sh
+python experiments/reanalyse.py
+python experiments/reanalyse.py datasets/darisai/retrieval-final.json
+python experiments/worked_example.py
+python experiments/verify.py
+python -m unittest discover -s tests -v
+```
+
+The scripts' expected stdout is in `results/reanalysis.txt` and
+`results/worked_example.txt`. Verification checks every projected row against
+upstream JSON, all original file hashes, numeric outputs, and local README links.
+Tests independently cover metric edge cases, the exhaustive toy optimum,
+monotonicity and diminishing returns over every subset of the constructed instance.
+Finite tests supplement the analytical proof; they do not prove the general theorem.
+
+## Figures
+
+```sh
+python -m pip install -r experiments/requirements-figures.txt
+python experiments/make_figures.py
+```
+
+Generates light/dark SVG and PNG figures plus PDF benchmark plots and
+`results/metrics.json`. All benchmark coordinates derive from bundled rankings;
+no uncertainty bars or significance markers are invented. The mathematical
+coverage plot is explicitly illustrative. Fonts are embedded as vector paths
+in Matplotlib outputs. Diagram SVGs are generated from documented architecture.
+
+## LaTeX
+
+The maintained source preserves the supplied content. A single layout-only edit
+replaces a forced page break before references to avoid an orphan declarations page.
+Bibliography and TikZ figures are embedded; there is no external `.bib` file.
+
+With Tectonic 0.17.0 on PATH:
+
+```sh
+python experiments/build_paper.py
+```
+
+The first build downloads TeX packages from the Tectonic bundle and needs network
+access. The bundle is cached by Tectonic; this is not an air-gapped or bitwise
+reproducible toolchain. Record compiler and bundle details for archival rebuilds.
+An alternative TeX Live command is `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/main.tex`.
+This alternative is provided for convenience; CI uses Tectonic.
+
+`build/main.pdf` is the rebuilt manuscript. `paper/KSBC-RAG.pdf` is the reviewed
+repository PDF; the unmodified supplied PDF remains in `research/original/`.
+PDF bytes can vary across engines; tests do not assert cross-engine hash equality.
+
+## Release artifacts
+
+```sh
+python experiments/package_release.py
+```
+
+Requires a successful build. Creates `dist/KSBC-RAG-v0.1.0.pdf`, a LaTeX source
+archive, a reproducibility archive and SHA256SUMS. Packaging never publishes a
+release. The package retains scoped licenses, provenance and original sources.
+
+## Interpretation
+
+Temporal versus non-temporal hybrid: Hit@4 ties at 26/30; MRR increases by
+0.0778; macro Recall decreases by 0.0278 (rounded). This does not demonstrate
+learning gains or KSBC-RAG performance. The toy optimum is A+C, utility 1.260,
+580/600 tokens; the relevance-first A+B alternative scores 0.566.
