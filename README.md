@@ -60,7 +60,7 @@ S^*\in\underset{S\subseteq A}{\arg\max}\ F(S)
 $$
 
 $$
-B_t=\max\left\{0,\ L-T_{\mathrm{sys}}-T_{\mathrm{hist}}-T_q-T_{\mathrm{out}}-T_{\mathrm{margin}}\right\}
+B_t=\max\left\lbrace 0,\ L-T_{\mathrm{sys}}-T_{\mathrm{hist}}-T_q-T_{\mathrm{out}}-T_{\mathrm{margin}}\right\rbrace
 $$
 
 The budget reserves output capacity and counts citation wrappers and separators. A final tokenizer check is required; the supplied example uses constructed costs. Coverage is a utility surrogate, **not a probability of learning**.
@@ -68,7 +68,7 @@ The budget reserves output capacity and counts citation wrappers and separators.
 **Marginal gain**
 
 $$
-\Delta(e\mid S)=F(S\cup\{e\})-F(S)
+\Delta(e\mid S)=F(S\cup\lbrace e\rbrace)-F(S)
 =\alpha r_eu_e+\beta\sum_i w_i v_{ie}u_e\prod_{d\in S}(1-v_{id}u_d)
 $$
 

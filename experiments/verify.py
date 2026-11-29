@@ -85,13 +85,26 @@ def verify():
                 continue
             target = target.split('#')[0]
             assert (path.parent / target).exists(), (str(path), target)
+    # GitHub Markdown unescapes backslash + ASCII punctuation inside math, so
+    # "\{" arrives at the renderer as "{". Require GitHub-safe math: no escaped
+    # braces (use \lbrace/\rbrace) and an even number of $$ delimiters.
+    for path in ROOT.rglob('*.md'):
+        if '.git' in path.parts or 'dist' in path.parts:
+            continue
+        content = path.read_text(encoding='utf-8')
+        without_fences = re.sub(r'^```.*?^```', '', content, flags=re.S | re.M)
+        assert without_fences.count('$$') % 2 == 0, (path.name, 'unbalanced $$ delimiters')
+        for body in re.findall(r'\$\$(.+?)\$\$', without_fences, flags=re.S):
+            assert not re.search(r'\\[{}]', body), (path.name, 'GFM-escaped brace in display math')
+        for body in re.findall(r'(?<!\$)\$([^$\n]+)\$(?!\$)', without_fences):
+            assert not re.search(r'\\[{}]', body), (path.name, 'GFM-escaped brace in inline math')
     tex = (ROOT / 'paper/main.tex').read_text(encoding='utf-8')
     cited = {key for group in re.findall(r'\\cite\{([^}]+)\}', tex) for key in group.split(',')}
     bib = set(re.findall(r'\\bibitem\{([^}]+)\}', tex))
     assert cited <= bib and len(bib) == 15
     labels = set(re.findall(r'\\label\{([^}]+)\}', tex))
     assert set(re.findall(r'\\(?:eqref|ref)\{([^}]+)\}', tex)) <= labels
-    print('PASS: 8 original files; manuscript content preserved (one layout fix plus the confirmed declaration update); 30 upstream rows; 5 methods; 2 archived outputs; local links; 15 bibliography entries; LaTeX references.')
+    print('PASS: 8 original files; manuscript content preserved (one layout fix plus the confirmed declaration update); 30 upstream rows; 5 methods; 2 archived outputs; local links; GitHub-safe Markdown math; 15 bibliography entries; LaTeX references.')
 
 
 if __name__ == '__main__':
