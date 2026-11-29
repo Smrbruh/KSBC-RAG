@@ -10,7 +10,7 @@ CS-2508
 
 **Preliminary research manuscript · November 2026 · Not peer-reviewed**
 
-[Paper](paper/KSBC-RAG.pdf) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Release v0.1.0](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.0) · [Citation](#citation)
+[Paper](paper/KSBC-RAG.pdf) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Release v0.1.1](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.1) · [Citation](#citation)
 
 </div>
 
@@ -20,7 +20,7 @@ CS-2508
 
 KSBC-RAG studies **knowledge-state-aware, budget-constrained retrieval**. Its mathematical core combines relevance with diminishing-return coverage of likely knowledge gaps. This repository contains the manuscript, its mathematical worked example, and a reproducible audit of an existing retrieval benchmark.
 
-> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is the `v0.1.0` prerelease of a preliminary manuscript: not peer-reviewed, not experimentally validated, and carrying no acceptance or DOI claim. See [publication readiness](docs/PUBLICATION_READINESS.md).
+> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is the `v0.1.1` prerelease of a preliminary manuscript: not peer-reviewed, not experimentally validated, and carrying no acceptance or DOI claim. See [publication readiness](docs/PUBLICATION_READINESS.md).
 
 ## Abstract
 
@@ -221,7 +221,7 @@ Negative findings are valid outcomes. No target improvement is presented as achi
   title  = {Beyond Relevance: Knowledge-State-Aware Context Optimization
             for Signal-Driven Retrieval-Augmented Generation},
   year   = {2026},
-  note   = {Preliminary research manuscript, version 0.1.0; not peer-reviewed},
+  note   = {Preliminary research manuscript, version 0.1.1; not peer-reviewed},
   url    = {https://github.com/Smrbruh/KSBC-RAG}
 }
 ```

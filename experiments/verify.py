@@ -93,10 +93,13 @@ def verify():
             continue
         content = path.read_text(encoding='utf-8')
         without_fences = re.sub(r'^```.*?^```', '', content, flags=re.S | re.M)
-        assert without_fences.count('$$') % 2 == 0, (path.name, 'unbalanced $$ delimiters')
-        for body in re.findall(r'\$\$(.+?)\$\$', without_fences, flags=re.S):
+        # Inline code spans are literal text, not math, even when they mention $$,
+        # \{ or \}; strip them before counting delimiters.
+        math_text = re.sub(r'`[^`\n]*`', '', without_fences)
+        assert math_text.count('$$') % 2 == 0, (path.name, 'unbalanced $$ delimiters')
+        for body in re.findall(r'\$\$(.+?)\$\$', math_text, flags=re.S):
             assert not re.search(r'\\[{}]', body), (path.name, 'GFM-escaped brace in display math')
-        for body in re.findall(r'(?<!\$)\$([^$\n]+)\$(?!\$)', without_fences):
+        for body in re.findall(r'(?<!\$)\$([^$\n]+)\$(?!\$)', math_text):
             assert not re.search(r'\\[{}]', body), (path.name, 'GFM-escaped brace in inline math')
     tex = (ROOT / 'paper/main.tex').read_text(encoding='utf-8')
     cited = {key for group in re.findall(r'\\cite\{([^}]+)\}', tex) for key in group.split(',')}

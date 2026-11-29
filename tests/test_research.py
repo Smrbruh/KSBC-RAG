@@ -2,6 +2,7 @@
 from pathlib import Path
 import itertools
 import json
+import re
 import struct
 import sys
 import unittest
@@ -89,6 +90,30 @@ class Declarations(unittest.TestCase):
         readme = (self.root / 'README.md').read_text(encoding='utf-8')
         self.assertNotIn('pending author', readme.lower())
         self.assertIn('Declarations', readme)
+
+    def test_version_metadata_is_consistent(self):
+        citation = (self.root / 'CITATION.cff').read_text(encoding='utf-8')
+        match = re.search(r'^version:\s*"?(\d+\.\d+\.\d+)"?\s*$', citation, re.M)
+        self.assertIsNotNone(match, 'CITATION.cff has no semantic version')
+        version = match.group(1)
+
+        notes = self.root / 'docs' / f'RELEASE_NOTES_v{version}.md'
+        self.assertTrue(notes.is_file(), f'missing {notes.name}')
+
+        zenodo = json.loads((self.root / '.zenodo.json').read_text(encoding='utf-8'))
+        self.assertEqual(zenodo['version'], version)
+        relations = {r['relation'] for r in zenodo['related_identifiers']}
+        self.assertIn('isNewVersionOf', relations)
+
+        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        self.assertIn(f'releases/tag/v{version}', readme)
+
+        changelog = (self.root / 'CHANGELOG.md').read_text(encoding='utf-8')
+        self.assertIn(f'## {version}', changelog)
+
+        packaging = (self.root / 'experiments/package_release.py').read_text(encoding='utf-8')
+        self.assertIn('CITATION.cff', packaging)
+        self.assertNotRegex(packaging, r'KSBC-RAG-v\d+\.\d+\.\d+')
 
     def test_social_preview_is_a_1280_by_640_png(self):
         data = (self.root / 'docs/assets/social-preview.png').read_bytes()[:33]

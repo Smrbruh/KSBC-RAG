@@ -1,8 +1,9 @@
-# Publication readiness — v0.1.0 prerelease
+# Publication readiness — v0.1.1 prerelease
 
-Gate cleared 2026-11-29 after the final verification pass described in
-[VERIFICATION.md](VERIFICATION.md). The repository is public and `v0.1.0` is
-published as a GitHub prerelease.
+Gate cleared for the v0.1.1 documentation and reproducibility maintenance release
+on 2026-11-29; the verification record is in [VERIFICATION.md](VERIFICATION.md).
+The repository is public, `v0.1.0` remains published and unchanged, and `v0.1.1`
+is published as a GitHub prerelease.
 
 - [x] Preserve the supplied manuscript, scientific content and authorship.
 - [x] Verify the source benchmark's pinned MIT notice and preserve attribution.
@@ -14,10 +15,12 @@ published as a GitHub prerelease.
       publication, including the declarations and the bibliography date note.
 - [x] Pass the five-job CI workflow and inspect the PDF and scientific figures.
 - [x] Check GitHub-rendered README HTML for native math and themed image elements.
+- [x] Verify every Markdown math expression renders on GitHub and guard against
+      GFM backslash escaping regressions.
 - [ ] Set the repository social-preview image. GitHub exposes no REST or GraphQL
       endpoint for this setting and no authenticated browser session is available,
       so it remains a web-UI step: *Settings → Social preview → Upload an image*.
-      The prepared 1280×640 PNG is attached to the release and committed at
+      The prepared 1280×640 PNG is attached to the releases and committed at
       `docs/assets/social-preview.png`.
 - [ ] Enable Zenodo integration. This requires the repository owner's Zenodo
       account; no DOI has been minted, reserved or fabricated.
@@ -46,3 +49,7 @@ Authorisation covers publication of this release; it does not convert the work
 into peer-reviewed evidence. The manuscript remains preliminary, the full
 KSBC-RAG system remains proposed, and no adaptive tutor, learning gain,
 calibrated learner model or independent multilingual benchmark is claimed.
+
+Version 0.1.1 changes documentation, packaging and metadata only. It does not
+alter the scientific methodology, results, authorship, licensing or the
+preliminary research status.

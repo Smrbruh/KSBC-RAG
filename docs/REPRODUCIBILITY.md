@@ -70,10 +70,11 @@ PDF bytes can vary across engines; tests do not assert cross-engine hash equalit
 python experiments/package_release.py
 ```
 
-Requires a successful build. Creates `dist/KSBC-RAG-v0.1.0.pdf`, a LaTeX source
+Requires a successful build. Creates `dist/KSBC-RAG-v0.1.1.pdf`, a LaTeX source
 archive, a reproducibility archive, the 1280×640 `social-preview.png` and a
-`SHA256SUMS` digest list covering all four. Packaging never changes GitHub release
-state. The package retains scoped licenses, provenance and original sources.
+`SHA256SUMS` digest list covering all four. Packaging reads the release version
+from `CITATION.cff` and never changes GitHub release state. The package retains
+scoped licenses, provenance and original sources.
 
 ## Interpretation
 

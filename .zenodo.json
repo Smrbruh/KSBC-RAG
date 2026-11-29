@@ -4,15 +4,15 @@
   "publication_type": "workingpaper",
   "publication_date": "2026-11-29",
   "language": "eng",
-  "description": "Preliminary, non-peer-reviewed research manuscript and reproducibility companion. The full KSBC-RAG architecture is proposed; included evidence is a retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Independently owned manuscript material is licensed CC BY 4.0. Independently owned code is licensed Apache-2.0. Reused DarisAI benchmark material remains under its upstream MIT license, with attribution preserved. No external funding; the author declares no competing interests. The work is not experimentally validated and has not been peer reviewed.",
-  "notes": "Code in this release is licensed Apache-2.0; the manuscript is licensed CC BY 4.0; reused DarisAI material remains MIT (Copyright (c) 2026 DarisAI contributors, pinned revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc). AI-assisted drafting, literature checking and reproducibility tooling were used; the author is responsible for all scientific claims and for independent verification of the mathematics, sources and results. No DOI is asserted by the repository; a DOI exists only if Zenodo actually records it.",
+  "description": "Preliminary, non-peer-reviewed research manuscript and reproducibility companion. The full KSBC-RAG architecture is proposed; included evidence is a retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Independently owned manuscript material is licensed CC BY 4.0. Independently owned code is licensed Apache-2.0. Reused DarisAI benchmark material remains under its upstream MIT license, with attribution preserved. No external funding; the author declares no competing interests. The work is not experimentally validated and has not been peer reviewed. Version 0.1.1 is a documentation and reproducibility maintenance release: it corrects GitHub Markdown math rendering and version metadata, and leaves the manuscript, methodology and results unchanged from 0.1.0.",
+  "notes": "Code in this release is licensed Apache-2.0; the manuscript is licensed CC BY 4.0; reused DarisAI material remains MIT (Copyright (c) 2026 DarisAI contributors, pinned revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc). AI-assisted drafting, literature checking and reproducibility tooling were used; the author is responsible for all scientific claims and for independent verification of the mathematics, sources and results. No DOI is asserted by the repository; a DOI exists only if Zenodo actually records it. This record supersedes version 0.1.0, which remains archived and unchanged.",
   "creators": [
     {
       "name": "Sotsial, Bakdaulet",
       "affiliation": "School of Cybersecurity, Astana IT University, Kazakhstan"
     }
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
@@ -25,6 +25,11 @@
     {
       "identifier": "https://github.com/Smrbruh/KSBC-RAG",
       "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.0",
+      "relation": "isNewVersionOf",
       "scheme": "url"
     },
     {

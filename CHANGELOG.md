@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.1 — documentation and reproducibility maintenance, 2026-11-29
+
+- Fix GitHub Markdown math rendering. GitHub's parser unescapes `\{`/`\}` before
+  MathJax sees the expression, so `\left\{...\right\}` failed with "Missing or
+  unrecognized delimiter for \left" in the budget equation, and `\{e\}` silently
+  rendered as `e`, dropping the set braces from the marginal-gain equation. Both
+  now use `\lbrace`/`\rbrace`, which preserve the same notation.
+- Add a regression guard in `experiments/verify.py` that rejects GFM-escaped
+  braces and unbalanced `$$` delimiters in Markdown math.
+- Read the release version from `CITATION.cff` when packaging, so asset names and
+  archive READMEs can no longer drift from the citation metadata.
+- Add a version-consistency test covering `CITATION.cff`, `.zenodo.json`,
+  `README.md`, this changelog and the release notes (nine local tests).
+- Rebuild the manuscript PDF and all release assets as `KSBC-RAG-v0.1.1.*` with
+  regenerated `SHA256SUMS`.
+- The manuscript is unchanged: seven pages and identical extracted text to
+  v0.1.0. No methodology, result, authorship, licence or preliminary-status
+  change.
+- The `v0.1.0` tag and its five release assets are preserved unchanged.
+
 ## 0.1.0 — prerelease, 2026-11-29
 
 - Preserve all eight supplied files byte-for-byte with a SHA-256 manifest.
