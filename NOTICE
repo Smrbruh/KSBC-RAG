@@ -1,0 +1,19 @@
+KSBC-RAG вЂ” research manuscript and reproducibility companion
+Manuscript author: Bakdaulet Sotsial
+School of Cybersecurity, Astana IT University, Kazakhstan; CS-2508
+
+The existing DГ¤risAI prototype and benchmark are the work of the original
+DГ¤risAI contributors. KSBC-RAG does not claim their authorship or endorsement.
+Copyright (c) 2026 DГ¤risAI contributors; MIT License.
+Source: https://github.com/Nurzhigittt/project-darisai
+Pinned revision: 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc
+
+Reused: datasets/darisai/retrieval-final.json (unmodified upstream artifact),
+retrieval_rows.csv (projection supplied with the manuscript), the corresponding
+original archive copy, reanalysis values, and benchmark plots derived from them.
+The projection omits queries, scores and ancillary metadata; rankings and
+relevance sets are unchanged except the working projection corrects ret-03
+lexical rank 4 from 11 to 15 to match upstream (metrics unchanged). The original field recall@4 denotes Hit@4;
+this repository separately calculates macro Recall@4.
+
+Retain LICENSES/MIT-DarisAI.txt with redistributed copies of these materials.

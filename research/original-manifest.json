@@ -1,0 +1,11 @@
+{
+  "KSBC-RAG.pdf": "9b68bafce32aaf0b8bc6e6cef72a2521f11e2260e6f2fde83858b1b56ccab550",
+  "main.tex": "c4b8b57af811ac3a81e257878eabb2d8b31f62696509cb818d85687b66b6b466",
+  "README.md": "fda832d23f3f0ddd0e92c3a970f0043190ad9592ab5329b985a3f69bde32684f",
+  "reanalyse.py": "0dbaf69500a50fa11f59c82a3dbff19d9c25fde11c0604b3c7c49f053f1abea1",
+  "reanalysis.txt": "0ae16bf87fa9c5a34715db40ad1dc0d88259b35578922fa5798d41b3ecd1e2ce",
+  "retrieval_rows.csv": "3c995a89cf76cc390328ea1c2be4083178819a69ce9ccd8f1ea15d92f741ff50",
+  "worked_example.py": "9edafb2e06c1ae2875b766602240e6f60d147b8edba2401b949adda2eef429c7",
+  "worked_example.txt": "6f62fa6f9cbd871739a7ccdf0bcd6ec24dad7ca8edf1b1f89746c8f27c21cd2f",
+  "SOURCE_ARCHIVE_SHA256": "5ba4d86d9f550fa3a19cc3f49a02de1c80e0ce2b4b205f5d6445c883d88d4ea0"
+}

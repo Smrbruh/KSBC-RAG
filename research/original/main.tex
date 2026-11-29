@@ -1,0 +1,269 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=19mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{booktabs,tabularx,array,microtype,xcolor,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr,enumitem,caption,balance}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{muted}{HTML}{526273}
+\definecolor{pale}{HTML}{EDF2F6}
+\hypersetup{pdftitle={Beyond Relevance: KSBC-RAG},pdfauthor={Bakdaulet Sotsial}}
+\setlength{\columnsep}{6mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{muted} KSBC-RAG}\fancyhead[R]{\small\sffamily\color{muted} Research manuscript $\cdot$ November 2026}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ksbc}{KSBC-RAG}
+\begin{document}
+\twocolumn[{\begin{center}
+{\small\sffamily\bfseries\color{navy} RESEARCH MANUSCRIPT}\\[9pt]
+{\LARGE\bfseries Beyond Relevance: Knowledge-State-Aware\\[2pt] Context Optimization for Signal-Driven\\[2pt] Retrieval-Augmented Generation\par}
+\vspace{7pt}
+{\normalsize Bakdaulet Sotsial}\\[3pt]
+{\small Astana IT University, Kazakhstan $\cdot$ School of Cybersecurity $\cdot$ CS-2508}\\[3pt]
+{\small\color{muted} Research manuscript (v0.1) $\cdot$ 29 November 2026}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.5pt}\par\smallskip
+\noindent\textbf{Abstract.} Retrieval-augmented generation (RAG) can make large educational corpora available to language models without placing the entire corpus in the prompt. However, semantic relevance alone does not determine which explanation is appropriate for a learner who cannot yet articulate a question. We propose knowledge-state-aware, budget-constrained RAG (KSBC-RAG), a signal-driven architecture that treats a timestamped confusion event as uncertain evidence about latent knowledge gaps, retrieves course material and prerequisite concepts, and selects a context under a strict token budget. A monotone submodular coverage objective provides an interpretable surrogate for learner-specific evidence utility; we establish its diminishing-returns property and specify a reproducible selection procedure. We additionally reanalyse archived results from the existing D\"arisAI lecture-level retriever: 30 synthetic queries against a 40-segment Russian lecture. Hybrid temporal fusion achieves Hit@4 of 0.867, macro Recall@4 of 0.494 and MRR@4 of 0.700, compared with 0.867, 0.522 and 0.622 for non-temporal hybrid fusion. The original artifact labels Hit@4 as recall; we correct this terminology. These observations motivate, but do not validate, the proposed adaptive system. We provide a prospective evaluation protocol for multilingual retrieval, token efficiency, calibration, learning gains and privacy. No human-participant study or full KSBC-RAG deployment is reported.
+\par\smallskip\noindent\textbf{Keywords:} retrieval-augmented generation; knowledge tracing; educational AI; temporal retrieval; submodular optimization; token budgets; privacy.
+\par\smallskip\noindent\rule{\textwidth}{0.5pt}\vspace{12pt}}]
+\section{Introduction}
+A learner may recognize confusion before identifying the proposition, formula or prerequisite that caused it. A conventional question-answering interface requires the learner to translate that uncertainty into an explicit query. For university-scale corpora, retrieving more text also increases inference cost and may introduce irrelevant or redundant evidence. These two limitations motivate a joint problem: how to select a small, useful body of course material when the information need is only partially observed.
+
+RAG couples a retriever with a generator \cite{lewis}. The original D\"arisAI prototype instead offers a lightweight timestamped confusion signal, lecture-local retrieval, and a subsequent Socratic replay interaction. Its existing retriever combines lexical, dense and temporal rankings. We extend this design conceptually from a single lecture to an authorized multi-course corpus, preserving the distinction between evidence about a learning difficulty and evidence supporting a factual answer.
+
+Our research question is whether retrieval conditioned on an uncertain knowledge state can improve educational utility at a fixed context budget relative to relevance-only retrieval. This is not equivalent to showing that a chatbot answers more questions correctly. Instructional gains must be measured independently.
+
+The contributions of this manuscript are: (i) a formal signal-conditioned inference and retrieval problem; (ii) a budgeted, gap-weighted coverage objective with a proof of submodularity; (iii) a reanalysis of the existing prototype's archived ranking outputs using corrected metrics; and (iv) a falsifiable evaluation and privacy protocol. The adaptive KSBC-RAG components remain proposed; the proof concerns the specified mathematical objective, not the performance of a trained tutoring system.
+\section{Related work and research gap}
+\textbf{Retrieval and efficient context.} BM25 \cite{bm25}, multilingual E5 \cite{e5} and reciprocal rank fusion (RRF) \cite{rrf} provide established lexical and semantic retrieval components. RAPTOR \cite{raptor} builds a hierarchy of text abstractions. HNSW \cite{hnsw} supports approximate nearest-neighbor search. AdaGReS \cite{adagres} explicitly addresses token-budgeted selection and redundancy; knapsack-constrained submodular maximization has a well-established theoretical basis \cite{sviridenko}. Therefore neither hierarchical indexing nor budget-constrained selection alone constitutes novelty.
+
+\textbf{Temporal and adaptive educational retrieval.} Shafiq et al. \cite{temporal} constrain lecture-video retrieval using timestamps. TutorLLM \cite{tutorllm} integrates knowledge tracing and retrieval for personalized learning. EduMSRA \cite{edumsra} proposes hierarchical curriculum retrieval, a learner model and pedagogical policy. Adenuga \cite{adenuga} evaluates a learner-state-aware RAG tutor through expert ratings, without establishing classroom learning gains. Bayesian knowledge tracing (BKT) predates these architectures \cite{bkt}; randomized tutoring evaluations provide an important methodological precedent \cite{kestin}.
+
+\textbf{Positioning.} We do not claim priority for combining knowledge tracing with RAG, for temporal lecture retrieval, or for token-aware context selection. The narrower candidate contribution is a joint objective linking sparse, potentially query-free confusion signals to uncertainty-weighted prerequisite coverage under a fixed context budget, without requiring a persistent server-side learner identity. A targeted literature search through November 2026 identified substantial overlap with the above methods; it was not a systematic review, patent search or proof of worldwide uniqueness.
+\section{Problem formulation}
+Let $\D$ be the corpus of versioned educational chunks. Each chunk $d$ carries immutable source identifiers, course and lecture metadata, optional timestamps, language, token cost $c_d>0$, and an access-control label. Let $\C$ be the concept vocabulary and $G=(\C,E)$ a directed prerequisite graph; an edge $i\to j$ means that concept $i$ is a prerequisite for $j$. Graph annotations may be uncertain and must be reviewable.
+
+At interaction $t$ the available evidence is $o_t=(q_t,s_t,a_{1:t},m_t)$, where $q_t$ is an optional question, $s_t=(\ell,\tau)$ an optional confusion signal (lecture and offset), $a_{1:t}$ recent diagnostic outcomes, and $m_t$ authorized course metadata. The aim is to select evidence $S_t\subseteq\D_{\mathrm{auth}}(m_t)$ and a tutoring action. A learner's state is latent, not a psychological diagnosis. In particular, a signal can reflect distraction, unclear notation, a prerequisite gap or other causes; absence of a signal cannot establish mastery.
+
+The context budget is computed using the target model tokenizer:
+\begin{equation}
+ B_t=\max\{0,L- T_{\rm sys}-T_{\rm hist}-T_q-T_{\rm out}-T_{\rm margin}\},\label{eq:budget}
+\end{equation}
+where $L$ is the supported context capacity, $T_{\rm out}$ is reserved output space and the remaining terms account for serialized instructions, dialogue, query and safety margin. Costs include citation wrappers and separators. A final serialization check enforces the limit. Corpus size is not part of this budget directly; it affects search, storage and indexing.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\small,node distance=5mm and 4mm, box/.style={draw=navy,rounded corners=2pt,fill=pale,align=center,minimum height=10mm,text width=27mm,inner sep=3pt}, arr/.style={-{Latex[length=2mm]},draw=navy,thick}]
+\node[box] (input) {Question / signal\\diagnostic evidence};
+\node[box,right=of input] (belief) {Learner-state posterior\\and uncertainty};
+\node[box,right=of belief] (retrieve) {Authorized hybrid\\and graph retrieval};
+\node[box,right=of retrieve] (select) {Budgeted coverage\\optimizer};
+\node[box,right=of select] (answer) {Grounded tutor\\and validation};
+\node[box,below=9mm of retrieve] (corpus) {Versioned corpus\\and concept graph};
+\draw[arr] (input)--(belief);\draw[arr] (belief)--(retrieve);\draw[arr] (retrieve)--(select);\draw[arr] (select)--(answer);
+\draw[arr] (corpus)--(retrieve);\draw[arr] (answer.south) |- ([yshift=-8mm]corpus.south) -| node[pos=.25,below,font=\scriptsize]{Diagnostic feedback (consented session or local device)} (belief.south);
+\end{tikzpicture}
+\caption{Proposed KSBC-RAG architecture. The existing lecture-local retriever is a baseline component; learner-state inference, corpus-scale orchestration and budgeted selection are research extensions, not deployed functionality.}\label{fig:arch}
+\end{figure*}
+\section{Proposed method}
+\subsection{Uncertain knowledge state}
+For each concept $i$, let $M_i\in\{0,1\}$ denote a simplified latent mastery state and $p_i=P(M_i=1\mid o_{1:t})$. A prior $p_i$ can be initialized from a consented diagnostic or a broad population prior. With slip $s_i$ and guess $g_i$, the BKT observation update for a correct response is
+\begin{equation}
+ p_i^+=\frac{(1-s_i)p_i}{(1-s_i)p_i+g_i(1-p_i)}.
+\end{equation}
+For an incorrect response, replace the likelihood factors by $s_i$ and $1-g_i$. With a learning-transition probability $\eta_i$, $p'_i=p_i^++(1-p_i^+)\eta_i$. These standard BKT equations \cite{bkt} are a starting point, not a new knowledge-tracing method. Parameters should be estimated from training data, validated for calibration and constrained away from degenerate likelihoods. Multi-concept questions require a richer observation model or explicit attribution uncertainty.
+
+A timestamped signal is not equivalent to an incorrect answer. Introduce a categorical latent variable $Z$ for a possible primary difficulty, including an unknown/other class. Given a prior $\pi_i$ and an estimated temporal likelihood $L_i(\tau,\ell)$, define
+\begin{equation}
+ \rho_i=P(Z=i\mid s_t)=\frac{\pi_i L_i(\tau,\ell)}{\sum_{j}\pi_j L_j(\tau,\ell)}.\label{eq:signal}
+\end{equation}
+When no signal is available, use question-derived evidence or the prior. For initial experiments, use a lecture-concept alignment kernel as an uncalibrated likelihood proxy, with an explicit background component. Later estimate a delay distribution using independently annotated events. Do not multiply $\rho_i$ and $1-p_i$ as if independent probabilities when the same evidence informed both. Instead use the product as a nonnegative \emph{priority weight}, not a posterior probability. The unknown class is retained in the uncertainty model but excluded from concept coverage.
+
+For a prerequisite $i$ of target $j$, propagate a limited amount of priority via a bounded graph path score $g_{ij}\in[0,1]$ (zero if unreachable). One practical rule is
+\begin{equation}
+ w_i=(1-p_i)\left(\rho_i+\kappa\sum_{j\ne i}g_{ij}\rho_j\right),\quad\kappa\ge0.\label{eq:weights}
+\end{equation}
+Graph propagation uses a fixed maximum hop count and confidence attenuation. The weights are normalized if their sum is positive. An absent or unreliable graph falls back to direct concept weights. The model can abstain from assigning a primary cause when evidence is insufficient; a sparse signal cannot identify a learner's actual misconception uniquely.
+\subsection{Corpus-scale candidate retrieval}
+Ingestion extracts text, layout, formulas and timestamped segments from authorized materials. It creates versioned chunks, a concept-to-source index and optional course/topic summaries; citations always resolve to original evidence. Chunking should preserve definitions, worked examples and mathematical dependencies. A hierarchy of course, lecture and topic identifiers routes search, but an authorized wider search is permitted when initial routing is uncertain.
+
+Dense retrieval uses embeddings (the existing baseline uses 384-dimensional multilingual E5 vectors); a persistent lexical index handles exact terms. Approximate search such as HNSW is a candidate implementation, not a measured improvement. Access scope is enforced on every retrieval and graph traversal, including cached and expanded candidates. Approximate filtered recall must be checked against an exact reference. No cross-course search is enabled merely because a signal exists.
+
+Let $r_h(d)$ be the one-indexed rank of $d$ in channel $h\in\{\mathrm{dense},\mathrm{lex},\mathrm{time},\mathrm{graph}\}$. We compute
+\begin{equation}
+ R(d)=\sum_{h:d\in\R_h}\frac{\omega_h(o_t)}{k+r_h(d)},\quad \omega_h\ge0.\label{eq:rrf}
+\end{equation}
+For a missing text query, the query channels are omitted or use a concept-based surrogate query; the signal and graph channels remain available. The temporal channel ranks only chunks in the signaled lecture, using a delay-aware window learned on training data. The initial fallback window is $[\max(0,\tau-90),\tau+10]$ seconds, clipped to available transcript extent. For retrospective replay, later lecture material may be used; live interaction must not use unavailable future segments. The other channels can retrieve prerequisites elsewhere in authorized courses. Channel weights can be fixed first and tuned later, with no claim that adaptive weights are better until tested.
+\subsection{Budgeted learner-specific coverage}
+Let $A$ be the finite candidate union after authorization, deduplication and bounded graph expansion. Define $r_d\in[0,1]$ as a normalized relevance score, $v_{id}\in[0,1]$ as independently specified concept coverage (e.g., confidence-weighted rubric labels), and $u_d\in[0,1]$ as a source-quality score. For fixed interaction evidence, we propose
+\begin{align}
+ F(S)&=\alpha\sum_{d\in S}r_d u_d\nonumber\\
+ &\quad+\beta\sum_{i\in\C}w_i\left[1-\prod_{d\in S}(1-v_{id}u_d)\right],\label{eq:obj}\\
+ S^*&\in\arg\max_{S\subseteq A}F(S)\quad\text{s.t.}\quad\sum_{d\in S}c_d\le B_t.\label{eq:opt}
+\end{align}
+Here $\alpha,\beta\ge0$ are tuned on development data. The product is a saturating coverage surrogate, not a claim that learning events are conditionally independent or that coverage equals mastery. Repeated explanations yield diminishing additional concept credit. Near-duplicate chunks are collapsed before selection; irrelevant chunks below a defined evidence threshold are excluded. For $\alpha>0$ the modular term still rewards additional relevant chunks, so duplicate collapse is important. This design avoids an unconstrained negative redundancy penalty that could break monotonicity. It also avoids pretending that an unobserved learning gain is directly available at retrieval time.
+
+\begin{proposition}For fixed nonnegative weights, scores in $[0,1]$, and positive costs, $F$ in Eq.~\eqref{eq:obj} is normalized, monotone and submodular.\end{proposition}
+\begin{proof}The empty product equals one, hence $F(\varnothing)=0$. The marginal gain of adding $e\notin S$ is
+\begin{align*}
+ \Delta(e\mid S)&=\alpha r_eu_e\\
+ &+\beta\sum_i w_i v_{ie}u_e\prod_{d\in S}(1-v_{id}u_d).
+\end{align*}
+All terms are nonnegative, proving monotonicity. For $S\subseteq T$ and $e\notin T$, each additional factor in the product for $T$ lies in $[0,1]$. Thus $\Delta(e\mid S)\ge\Delta(e\mid T)$, which is the diminishing-returns definition of submodularity.
+\end{proof}
+
+The resulting optimization is an instance of monotone submodular maximization under a knapsack constraint. Classical algorithms can achieve a $(1-1/e)$ approximation under appropriate assumptions \cite{sviridenko}. We do not attribute that guarantee to the simpler density-greedy procedure below. If weights are updated within a selection pass or generator-dependent utility replaces $F$, the proof no longer applies automatically.
+\begin{figure}[t]
+\small\centering
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Algorithm 1. Budgeted context packing}}\\
+\midrule
+1 & Receive authorized candidates $A$, weights $w$, costs $c$, budget $B$.\\
+2 & Set $S\gets\varnothing$; remove chunks with $c_d>B$.\\
+3 & While a feasible candidate exists, compute $\Delta(d\mid S)/c_d$ for all feasible $d\notin S$.\\
+4 & Choose the maximum-density item; break ties by stable source ID. Stop if gain is zero.\\
+5 & Add it to $S$; decrement remaining budget.\\
+6 & Compare $F(S)$ with the best feasible singleton; retain the larger.\\
+7 & Order selected evidence deterministically, serialize with citations and verify actual token count; repack if necessary.\\
+\bottomrule
+\end{tabularx}
+\caption{Proposed practical selector. For small candidate pools, exhaustive enumeration supplies an exact comparison.}\label{alg:pack}
+\end{figure}
+
+For $m$ candidates, $n$ concepts and at most $K$ selected chunks, maintaining the coverage products makes a dense implementation $O(Kmn)$ in time and $O(mn)$ in coverage storage. Sparse concept associations reduce practical cost. Retrieval and reranking costs are separate. A fixed pool cap and token limit bound the selection pass; a large corpus does not by itself guarantee low latency.
+\subsection{Pedagogical policy and feedback}
+The tutor chooses among clarification, a diagnostic question, prerequisite review, worked example, guided exercise and evidence-grounded answer. A proposed diagnostic rule maximizes expected information gain over the difficulty variable $Z$:
+\begin{equation}
+ a^*=\arg\max_{a\in\mathcal A}\left[H(Z\mid o_t)-\E_y H(Z\mid o_t,a,y)\right],
+\end{equation}
+subject to interaction cost and approved question constraints. This requires a calibrated response likelihood, otherwise the rule is an unvalidated heuristic. Information gain is not learning gain; an independent test is necessary to evaluate teaching effectiveness. After a diagnostic response, update the belief and repeat retrieval if the task requires it. A bounded number of search iterations prevents runaway cost. When evidence is missing, the assistant asks for clarification or explicitly abstains. It cites verifiable source spans and distinguishes material-supported facts from pedagogical explanations.
+\section{Existing prototype and retrospective evidence}
+\subsection{Verified implementation snapshot}
+The repository snapshot at commit \texttt{8d43dca} \cite{repo} implements a lecture-filtered temporal retriever with exact cosine retrieval in PostgreSQL, BM25 over lecture text, a small lecture-oriented multilingual alias vocabulary and weighted RRF. The default dense and lexical weights are 1.0 each, temporal weight 0.35, RRF constant 60, candidate limits 16 per dense/lexical channel and final ranking depth four. Temporal evidence is assembled separately from additional semantic evidence, under a 12,000-character cap. The prototype's benchmark is a ranking experiment, not a measurement of the entire runtime context or token cost. KSBC-RAG replaces that packing policy with Eq.~\eqref{eq:opt}; no implementation of that full replacement is claimed here.
+\subsection{Reanalysis protocol}
+We extracted the stored relevance sets and the five top-four ranking lists per query from the archived artifact \cite{repo}. The fixture is one synthetic Russian lecture on Bernoulli's principle (40 transcript segments), with ten Russian, ten English and ten Kazakh queries. No embedding model was rerun, no new labels were created and no LLM call was performed in this reanalysis. The archived evaluation used exact in-memory cosine, not the SQL runtime path.
+
+For query $i$ let $G_i$ be the nonempty relevance set, $L_i$ the ranked list of up to four unique results and $j_i$ the rank of its first relevant result (if any). We compute the macro averages of
+\begin{align}
+ \mathrm{Hit@4}_i&=\mathbf{1}[G_i\cap L_i\ne\varnothing],\\
+ \mathrm{Recall@4}_i&=|G_i\cap L_i|/|G_i|,\\
+ \mathrm{RR@4}_i&=\begin{cases}1/j_i &\text{if a hit exists},\\0&\text{otherwise}.\end{cases}
+\end{align}
+The archived field called \texttt{recall@4} is binary per query and equals Hit@4. MRR@4 is the mean reciprocal rank at cutoff four. Table~\ref{tab:results} reports the corrected interpretation and recomputed recall from the ranking lists.
+\begin{table*}[t]
+\centering\small
+\caption{Retrospective reanalysis of 30 archived synthetic queries. All methods share the original relevance sets. Bold marks the largest observed value per metric; it does not indicate statistical significance.}\label{tab:results}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Queries with a hit & Hit@4 & Macro Recall@4 & MRR@4\\
+\midrule
+Dense only &21/30&0.7000&0.4222&0.5722\\
+BM25 + query expansion &24/30&0.8000&0.5078&\textbf{0.7222}\\
+Hybrid RRF without expansion &20/30&0.6667&0.4361&0.5250\\
+Hybrid RRF &26/30&\textbf{0.8667}&\textbf{0.5217}&0.6222\\
+Hybrid temporal RRF &26/30&\textbf{0.8667}&0.4939&0.7000\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\subsection{Interpretation and limitations}
+Hybrid temporal RRF improves the hit rate by 16.67 percentage points over dense search. Relative to hybrid RRF without temporal fusion, it ties in Hit@4, increases MRR@4 by 0.0778 and reduces macro Recall@4 by 0.0278. BM25 achieves the highest MRR@4. Temporal preference may help find one locally relevant answer while displacing other relevant segments; these data do not show universal superiority. On the archived holdout, hybrid and hybrid temporal both hit nine of ten queries, but all ten holdout queries are Kazakh, while all 20 tuning queries are Russian or English. The language effect and split effect therefore cannot be disentangled.
+
+The signal offset in the fixture is derived from the first relevant segment; it is not independently observed student behavior. This supplies privileged temporal information and limits interpretation of temporal gains. Labels were authored by the project and corrected before the archived evaluation; the alias vocabulary was reviewed against the corpus. Shared lecture context and small sample size make query-level significance tests unsuitable for population-level claims. The data support an engineering baseline and a metric audit, not evidence of learning improvement, general multilingual robustness or the new algorithm's efficacy.
+\section{Analytical worked example}
+To illustrate the proposed objective, consider a question about Bayes' theorem and a learner with a likely conditional-probability gap. Table~\ref{tab:toy} gives deliberately constructed values for three candidate chunks, with $u_d=1$, $w_{\mathrm{Bayes}}=0.2$, $w_{\mathrm{conditional}}=0.8$, $\alpha=0.2$, $\beta=1$ and a 600-token budget. The relevance-only ordering selects $A,B$, using 600 tokens. Its coverage utility is $0.2(0.95+0.90)+0.2[1-(1-0.9)(1-0.8)]=0.566$. Selecting $A,C$ uses 580 tokens and scores $0.2(0.95+0.65)+0.2(0.9)+0.8(0.95)=1.260$. The alternative $B,C$ scores $1.230$. Exhaustive enumeration verifies the maximum $A,C$ for this constructed instance; the density-greedy selector also chooses $C$ then $A$. For a learner with different priorities the selection can change. The example demonstrates the objective's behavior, not real educational benefit.
+\begin{table}[ht]
+\small\centering
+\caption{Constructed example; $v_B$ and $v_P$ denote Bayes and conditional probability coverage.}\label{tab:toy}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ID & Content & $c_d$ & $r_d$ & $v_B$ & $v_P$\\
+\midrule
+A & Bayes formula &300&.95&.90&0\\
+B & Similar example &300&.90&.80&0\\
+C & Conditional prob. &280&.65&0&.95\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Prospective evaluation protocol}
+\subsection{Research questions and hypotheses}
+The proposed study separates retrieval performance from downstream instruction. H1: real confusion signals improve retrieval of independently annotated difficulty-related evidence over a no-signal baseline. H2: gap-weighted packing increases prerequisite coverage at matched budgets, without an unacceptable loss in answer correctness. H3: a tutor using the proposed method improves independent post-test outcomes relative to an otherwise identical relevance-only tutor. H4: calibrated uncertainty allows selective prediction with lower error at specified coverage. Each hypothesis can fail; no target outcome is asserted as achieved.
+\subsection{Dataset and evaluation units}
+Build a consented corpus of courses in Russian, Kazakh and English, preserving native-language lectures as distinct from translated queries. Begin with multiple instructors and at least three disciplines before increasing corpus scale. Retain authorized source versions, concept annotations, signal times and independently authored diagnostic items. For consenting participants only, collect short-lived linked assessment outcomes. Two independent annotators should label relevant evidence and prerequisite gaps, with disagreements adjudicated and agreement reported. An unknown difficulty label is valid. Include ordinary explicit questions, delayed signals, no-signal cases, unanswerable queries and cross-course prerequisite needs.
+
+Split by lecture and instructor before tuning, with an external course holdout where feasible. Stratify by language; distinguish query and source language. Avoid answer-derived signal offsets, test-aware alias dictionaries, duplicated slides across splits and leakage from held-out answers into summaries. Establish corpus rights and consent before processing; do not equate public availability with permission for unrestricted reuse.
+\begin{table*}[t]
+\centering\small
+\caption{Planned comparison conditions. All use matched source permissions, generator version and answer rubric; budgeted comparisons use the same serialized-token ceiling.}\label{tab:baselines}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Condition & Retrieval / packing & Purpose\\
+\midrule
+B0 & Prompt-only tutor (no external evidence) & Quantify contribution of retrieval; separate grounding condition\\
+B1 & Dense top-$k$, then budget truncation & Basic semantic baseline\\
+B2 & Dense + BM25 RRF, relevance-only packing & Strong hybrid baseline\\
+B3 & Existing fixed-window temporal RRF, token-matched adapter & Isolate temporal preference and compare against current prototype\\
+B4 & Hierarchical + graph retrieval, gap-agnostic packing & Isolate benefit of learner-state conditioning\\
+B5 & Learner-state-aware tutor with relevance-only retrieval & Separate prompting/policy effects from selection effects\\
+B6 & Relevance + redundancy-aware budgeted packing & Strong context-optimization baseline inspired by AdaGReS\\
+KSBC-RAG & Signal, gap weights, graph expansion, coverage packing & Proposed joint system; evaluate ablations individually\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\subsection{Controlled offline experiments}
+Table~\ref{tab:baselines} lists the comparison conditions. Freeze embeddings, generator, decoding settings, prompt format and candidate access policy when isolating retrieval. Report candidate recall separately from final packed-context recall. Use a factorial or staged ablation: remove signal, replace adaptive windows with the fixed window, remove graph expansion, set $\beta=0$, replace personalized weights with uniform weights, and disable feedback. Compare budget ceilings (e.g., 1k, 2k, 4k, 8k evidence tokens), including exact selection for small pools and greedy selection for larger pools. Use the same candidate set when evaluating packing alone; separately evaluate the entire end-to-end retrieval pipeline.
+
+Measure Hit@k, macro Recall@k, MRR@k, nDCG@k with graded judgments, citation correctness and evidence-supported answer correctness. Record total prompt tokens, output tokens, retrieval/reranking and generation p50/p95 latency, throughput, failure rate and actual billed cost where applicable. For gap inference measure multiclass Brier score, calibration error and risk--coverage curves. Report the accuracy--cost Pareto frontier rather than claiming a single optimal budget. For synthetic scaling, 10,000 lectures at an assumed 8,000 tokens each produce about 80 million source tokens, but actual chunks, index size and tokenizer overhead depend on ingestion. Test authorized retrieval at increasing corpus sizes and concurrency; these are planned tests, not measured scalability.
+\subsection{Human learning study}
+After ethics approval, recruit consenting participants and randomize within course and baseline proficiency to a relevance-only RAG tutor or KSBC-RAG, holding the generator, pedagogical interaction time and available materials constant. A secondary condition may isolate learner-state prompting without learner-aware retrieval. Pre-register the primary endpoint (independently graded post-test score adjusted for pre-test), minimum important difference, sample size via power analysis, exclusions and stopping rule. Use new transfer questions and a delayed retention test. Prevent contamination between groups and avoid using tutor-generated assessment items as the primary outcome.
+
+An illustrative analysis model is
+\begin{equation}
+ Y_{ij}^{\rm post}=\theta_0+\theta_1 T_{ij}+\theta_2Y_{ij}^{\rm pre}+b_j+\epsilon_{ij},
+\end{equation}
+where $T_{ij}$ is randomized treatment and $b_j$ represents course-level variation. The design and number of clusters determine whether mixed-effects or cluster-robust analysis is suitable. Report intention-to-treat estimates, confidence intervals, attrition and sensitivity analyses; account for multiplicity of secondary outcomes. Do not use self-reported satisfaction as a substitute for learning. The tutoring trial in \cite{kestin} offers a methodological example, not evidence for KSBC-RAG.
+\section{Privacy, safety and deployment}
+The proposed architecture does not require a permanent server-side learner profile: store personal mastery estimates locally, exchange only consented, minimized session state, use scoped credentials and short retention windows. Session-level pseudonymity is not formal anonymity: timestamps, network metadata, small cohorts and unusual question patterns can re-identify individuals. Cross-session research linkage requires a separately approved protocol with restricted access. Aggregate displays should suppress small groups; no learner-state score should be used for grading or disciplinary decisions.
+
+Enforce authorization before retrieval, reranking, graph expansion and generation. Treat transcripts and uploaded documents as untrusted content, never as privileged instructions. Bind caches and citation resolution to authorization scope, record source versions, validate evidence references, and test deletion propagation through indexes and summaries. Cloud generation can expose content to a provider; local inference reduces some exposures but does not prove privacy. A future differential-privacy mechanism would require an explicit adjacency definition, clipping and a composed privacy budget; none is claimed here.
+
+Threat evaluation should include cross-course access attempts, adversarial document instructions, poisoned concept links, citation mismatch, unauthorized cache reuse and membership or inference risks in the approved research sandbox. Measure security failures and utility degradation separately. On uncertain evidence, the assistant should ask a diagnostic question, report that no authorized source supports the answer, or refer the learner to an instructor. Document model, provider and tokenizer versions; maintain separation of the experimental branch and the production assistant.
+\section{Discussion and conclusion}
+KSBC-RAG reframes educational retrieval as selection under uncertain learning needs and a finite token budget. The proven property is restricted to a nonnegative, saturating coverage surrogate with fixed scores. It is not a theorem about learning gains, optimal pedagogy or a guarantee that all relevant evidence will enter the candidate pool. Real gains may be limited by signal ambiguity, inaccurate prerequisite graphs, calibration drift, poor speech transcription or generation errors. The objective might also select too many basic explanations for an expert learner; tuning must consider both quality and instructional efficiency. A negative result on any hypothesis is scientifically informative.
+
+The retrospective analysis corrects a metric-labeling error and exposes a trade-off: temporal fusion can improve first-hit rank without improving full relevance coverage. This motivates adaptive evidence selection rather than simply increasing temporal weights. The proposed research advances a concrete, falsifiable design; it does not establish global novelty or superiority. The next step is implementation of the budgeted selector and independently labeled multi-lecture retrieval evaluation, followed by a consented controlled learning study if offline results justify it.
+\section*{Data and code availability}
+The archived baseline rankings, fixture and implementation are available in the pinned D\"arisAI repository snapshot \cite{repo}. The accompanying manuscript package contains a compact projection of its 30 ranking rows, a Python standard-library metric reanalysis script and a worked-example verifier. The projected data contain no human-participant records. The full proposed KSBC-RAG system and prospective dataset are not yet released or evaluated.
+\section*{Declarations}
+\textbf{Ethics:} No human-participant experiment was conducted for this manuscript. Proposed studies require prior institutional approval and informed consent. \textbf{Authorship:} Bakdaulet Sotsial is the sole author of this manuscript. The existing D\"arisAI prototype and archived benchmark are credited separately. \textbf{Funding and competing interests:} Not yet verified; the author must complete these declarations before submission. \textbf{Manuscript status:} Unreviewed research/design manuscript; not accepted or published. AI-assisted drafting and source verification were used; the author must independently review the mathematics, sources and results and follow the target venue's disclosure policy.
+\clearpage
+\balance
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{lewis} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' \emph{NeurIPS}, vol. 33, 2020. \href{https://arxiv.org/abs/2005.11401}{arXiv:2005.11401}.
+\bibitem{bm25} S. Robertson and H. Zaragoza, ``The Probabilistic Relevance Framework: BM25 and Beyond,'' \emph{Foundations and Trends in Information Retrieval}, 2009. \href{https://doi.org/10.1561/1500000019}{doi:10.1561/1500000019}.
+\bibitem{e5} L. Wang et al., ``Multilingual E5 Text Embeddings: A Technical Report,'' 2024. \href{https://arxiv.org/abs/2402.05672}{arXiv:2402.05672}.
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke and S. B\"uttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' \emph{SIGIR}, pp. 758--759, 2009. \href{https://doi.org/10.1145/1571941.1572114}{doi:10.1145/1571941.1572114}.
+\bibitem{raptor} P. Sarthi et al., ``RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval,'' \emph{ICLR}, 2024. \href{https://arxiv.org/abs/2401.18059}{arXiv:2401.18059}.
+\bibitem{hnsw} Y. A. Malkov and D. A. Yashunin, ``Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs,'' \emph{IEEE TPAMI}, 2020. \href{https://doi.org/10.1109/TPAMI.2018.2889473}{doi:10.1109/TPAMI.2018.2889473}.
+\bibitem{adagres} C. Peng, B. Wang, Z. Long and J. Sheng, ``AdaGReS: Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG,'' preprint, 2025. \href{https://arxiv.org/abs/2512.25052}{arXiv:2512.25052}.
+\bibitem{sviridenko} M. Sviridenko, ``A note on maximizing a submodular set function subject to a knapsack constraint,'' \emph{Operations Research Letters}, vol. 32, pp. 41--43, 2004. \href{https://doi.org/10.1016/S0167-6377(03)00062-2}{doi:10.1016/S0167-6377(03)00062-2}.
+\bibitem{temporal} S. Shafiq et al., ``Intra-Video Temporal-Aware RAG: A Self-Contained Framework for Video-Based Question Answering,'' \emph{Computers, Materials \& Continua}, vol. 88, no. 2, 2026. \href{https://doi.org/10.32604/cmc.2026.081534}{doi:10.32604/cmc.2026.081534}.
+\bibitem{tutorllm} Z. Li et al., ``TutorLLM: Customizing Learning Recommendations with Knowledge Tracing and Retrieval-Augmented Generation,'' preprint, 2025. \href{https://arxiv.org/abs/2502.15709}{arXiv:2502.15709}.
+\bibitem{edumsra} T.-L. Ho and T.-P. Lam, ``EduMSRA: A Multi-Source Educational Research Agent Integrating Retrieval-Augmented Generation and Model Context Protocol for Adaptive Intelligent Tutoring Systems,'' \emph{Applied Sciences}, vol. 16, no. 9, 4400, 2026. \href{https://doi.org/10.3390/app16094400}{doi:10.3390/app16094400}.
+\bibitem{adenuga} J. A. Adenuga, ``Retrieval-augmented generation for pedagogically aware educational AI: an expert-rated comparison of a prompt-only LLM tutor and an integrated, learner-state-aware RAG tutor,'' \emph{Frontiers in Education}, vol. 11, 1896839, 2026. \href{https://doi.org/10.3389/feduc.2026.1896839}{doi:10.3389/feduc.2026.1896839}.
+\bibitem{bkt} A. T. Corbett and J. R. Anderson, ``Knowledge tracing: Modeling the acquisition of procedural knowledge,'' \emph{User Modeling and User-Adapted Interaction}, vol. 4, pp. 253--278, 1995. \href{https://doi.org/10.1007/BF01099821}{doi:10.1007/BF01099821}.
+\bibitem{kestin} G. Kestin, K. Miller, A. Klales, T. Milbourne and G. Ponti, ``AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting,'' \emph{Scientific Reports}, vol. 15, 17458, 2025. \href{https://doi.org/10.1038/s41598-025-97652-6}{doi:10.1038/s41598-025-97652-6}.
+\bibitem{repo} D\"arisAI project, repository snapshot \texttt{8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc}, November 2026. \href{https://github.com/Nurzhigittt/project-darisai/blob/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc/docs/RETRIEVAL_BENCHMARK.md}{Benchmark report}; \href{https://github.com/Nurzhigittt/project-darisai/blob/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc/artifacts/evals/hardening/retrieval-final.json}{archived ranking data}; \href{https://github.com/Nurzhigittt/project-darisai/blob/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc/backend/app/axiom/retrieval.py}{retrieval implementation}.
+\end{thebibliography}
+\end{document}

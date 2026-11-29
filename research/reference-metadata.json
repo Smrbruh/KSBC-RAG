@@ -1,0 +1,560 @@
+[
+  {
+    "doi": "10.1561/1500000019",
+    "status": 200,
+    "title": [
+      "The Probabilistic Relevance Framework: BM25 and Beyond"
+    ],
+    "authors": [
+      {
+        "given": "Stephen",
+        "family": "Robertson",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Microsoft Research , 7 J J Thomson Avenue, Cambridge CB3 0FB,",
+            "place": [
+              "UK"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hugo",
+        "family": "Zaragoza",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Yahoo! Research, Av. Diagonal 177, Barcelona 08028, Spain"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          9,
+          17
+        ]
+      ]
+    },
+    "container": [
+      "Foundations and Trends® in Information Retrieval"
+    ],
+    "volume": "4",
+    "issue": "1-2",
+    "page": "1-174",
+    "URL": "https://doi.org/10.1561/1500000019"
+  },
+  {
+    "doi": "10.1145/1571941.1572114",
+    "status": 200,
+    "title": [
+      "Reciprocal rank fusion outperforms condorcet and individual rank learning methods"
+    ],
+    "authors": [
+      {
+        "given": "Gordon V.",
+        "family": "Cormack",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Waterloo, Waterloo, ON, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Charles L A",
+        "family": "Clarke",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Waterloo, Waterloo, ON, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stefan",
+        "family": "Buettcher",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Google, Mountain View, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          7,
+          19
+        ]
+      ]
+    },
+    "container": [
+      "Proceedings of the 32nd international ACM SIGIR conference on Research and development in information retrieval"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "758-759",
+    "URL": "https://doi.org/10.1145/1571941.1572114"
+  },
+  {
+    "doi": "10.1109/TPAMI.2018.2889473",
+    "status": 200,
+    "title": [
+      "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs"
+    ],
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4324-6433",
+        "authenticated-orcid": false,
+        "given": "Yu A.",
+        "family": "Malkov",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "D. A.",
+        "family": "Yashunin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          4,
+          1
+        ]
+      ]
+    },
+    "container": [
+      "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    ],
+    "volume": "42",
+    "issue": "4",
+    "page": "824-836",
+    "URL": "https://doi.org/10.1109/tpami.2018.2889473"
+  },
+  {
+    "doi": "10.1016/S0167-6377(03)00062-2",
+    "status": 200,
+    "title": [
+      "A note on maximizing a submodular set function subject to a knapsack constraint"
+    ],
+    "authors": [
+      {
+        "given": "Maxim",
+        "family": "Sviridenko",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          1
+        ]
+      ]
+    },
+    "container": [
+      "Operations Research Letters"
+    ],
+    "volume": "32",
+    "issue": "1",
+    "page": "41-43",
+    "URL": "https://doi.org/10.1016/s0167-6377(03)00062-2"
+  },
+  {
+    "doi": "10.32604/cmc.2026.081534",
+    "status": 200,
+    "title": [
+      "Intra-Video Temporal-Aware RAG: A Self-Contained Framework for Video-Based Question Answering"
+    ],
+    "authors": [
+      {
+        "given": "Sumaira",
+        "family": "Shafiq",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Naveed",
+        "family": "Ejaz",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Munam Ali",
+        "family": "Shah",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rashid",
+        "family": "Kamal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Adnan",
+        "family": "Sohail",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sheraz",
+        "family": "Aslam",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container": [
+      "Computers, Materials &amp; Continua"
+    ],
+    "volume": "88",
+    "issue": "2",
+    "page": "1-10",
+    "URL": "https://doi.org/10.32604/cmc.2026.081534"
+  },
+  {
+    "doi": "10.3390/app16094400",
+    "status": 200,
+    "title": [
+      "EduMSRA: A Multi-Source Educational Research Agent Integrating Retrieval-Augmented Generation and Model Context Protocol for Adaptive Intelligent Tutoring Systems"
+    ],
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0009-0009-8187-8854",
+        "authenticated-orcid": false,
+        "given": "Thi-Linh",
+        "family": "Ho",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Natural Language Processing and Knowledge Discovery Research Group, Faculty of Information Technology, Ton Duc Thang University, Ho Chi Minh 700000, Vietnam"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0001-7790-5671",
+        "authenticated-orcid": false,
+        "given": "Thanh-Phong",
+        "family": "Lam",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Management Information Systems, Ho Chi Minh University of Banking (HUB), Ho Chi Minh 700000, Vietnam"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          30
+        ]
+      ]
+    },
+    "container": [
+      "Applied Sciences"
+    ],
+    "volume": "16",
+    "issue": "9",
+    "page": "4400",
+    "URL": "https://doi.org/10.3390/app16094400"
+  },
+  {
+    "doi": "10.3389/feduc.2026.1896839",
+    "status": 200,
+    "title": [
+      "Retrieval-augmented generation for pedagogically aware educational AI: an expert-rated comparison of a prompt-only LLM tutor and an integrated, learner-state-aware RAG tutor"
+    ],
+    "authors": [
+      {
+        "given": "Jude A.",
+        "family": "Adenuga",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Professional Educational Studies, American College of Education",
+            "place": [
+              "Indianapolis, IN, United States"
+            ]
+          },
+          {
+            "name": "School of Computer and Information Sciences, University of the Cumberlands",
+            "place": [
+              "Williamsburg, KY, United States"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          17
+        ]
+      ]
+    },
+    "container": [
+      "Frontiers in Education"
+    ],
+    "volume": "11",
+    "issue": null,
+    "page": null,
+    "URL": "https://doi.org/10.3389/feduc.2026.1896839"
+  },
+  {
+    "doi": "10.1007/BF01099821",
+    "status": 200,
+    "title": [
+      "Knowledge tracing: Modeling the acquisition of procedural knowledge"
+    ],
+    "authors": [
+      {
+        "given": "Albert T.",
+        "family": "Corbett",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John R.",
+        "family": "Anderson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container": [
+      "User Modelling and User-Adapted Interaction"
+    ],
+    "volume": "4",
+    "issue": "4",
+    "page": "253-278",
+    "URL": "https://doi.org/10.1007/bf01099821"
+  },
+  {
+    "doi": "10.1038/s41598-025-97652-6",
+    "status": 200,
+    "title": [
+      "AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting"
+    ],
+    "authors": [
+      {
+        "given": "Greg",
+        "family": "Kestin",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kelly",
+        "family": "Miller",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anna",
+        "family": "Klales",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Timothy",
+        "family": "Milbourne",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gregorio",
+        "family": "Ponti",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          3
+        ]
+      ]
+    },
+    "container": [
+      "Scientific Reports"
+    ],
+    "volume": "15",
+    "issue": "1",
+    "page": null,
+    "URL": "https://doi.org/10.1038/s41598-025-97652-6"
+  }
+]

@@ -1,0 +1,8 @@
+()             0 tokens  F=0.000
+('A',)       300 tokens  F=0.370
+('B',)       300 tokens  F=0.340
+('C',)       280 tokens  F=0.890
+('A', 'B')   600 tokens  F=0.566
+('A', 'C')   580 tokens  F=1.260
+('B', 'C')   580 tokens  F=1.230
+Exact optimum: ('A', 'C') ; greedy: ['C', 'A'] ; checks passed.

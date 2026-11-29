@@ -1,0 +1,19 @@
+{
+  "source_repository": "https://github.com/Nurzhigittt/project-darisai",
+  "commit": "8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc",
+  "retrieved_on": "2026-11-29",
+  "license": "MIT",
+  "copyright": "2026 DärisAI contributors",
+  "files": {
+    "retrieval-final.json": "17226d62da6e2deba148a47a503dcfddab658e8ac7b744faf9b8c023fccfd6ca",
+    "retrieval_rows.csv": "77d429562dc4e5bef9fc305ebbfe2c268b809d987e1d0cda1f61684a7e963deb"
+  },
+  "projection_correction": {
+    "query_id": "ret-03",
+    "method": "lexical",
+    "rank": 4,
+    "original": 11,
+    "corrected": 15,
+    "aggregate_metrics_changed": false
+  }
+}
