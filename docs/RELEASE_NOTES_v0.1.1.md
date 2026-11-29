@@ -59,9 +59,16 @@ authorship, licensing and preliminary status are exactly as in v0.1.0.
 - CI `Research verification` passes all five jobs (calculations on Python 3.10,
   3.12 and 3.14, figures, manuscript) at the release commit and at the tag.
 
-## Archival and DOI
+## Publication
 
-Zenodo metadata is prepared for an open-access, CC BY 4.0 deposition with
-`isNewVersionOf` linking to v0.1.0. Integration requires the repository owner's
-Zenodo account and is not enabled. **No DOI has been minted, reserved or implied**
-by this release.
+The manuscript is archived as a Zenodo preprint, published 2026-11-29:
+
+- Version DOI: [`10.5281/zenodo.24648831`](https://doi.org/10.5281/zenodo.24648831)
+- Concept DOI: [`10.5281/zenodo.24648830`](https://doi.org/10.5281/zenodo.24648830)
+- ORCID: [`0009-0007-1515-4773`](https://orcid.org/0009-0007-1515-4773)
+
+The archived PDF is byte-identical to this release's `KSBC-RAG-v0.1.1.pdf`
+(MD5 `aaf9bde1c2eb878926a5f46528f55c1c`). The DOI identifies the manuscript
+preprint, not the software: the code, data and assets are identified by the GitHub
+repository and this release. No software DOI is assigned, and the DOI does not
+imply peer review, acceptance or validation.

@@ -103,7 +103,7 @@ class Declarations(unittest.TestCase):
         zenodo = json.loads((self.root / '.zenodo.json').read_text(encoding='utf-8'))
         self.assertEqual(zenodo['version'], version)
         relations = {r['relation'] for r in zenodo['related_identifiers']}
-        self.assertIn('isNewVersionOf', relations)
+        self.assertIn('isVersionOf', relations)
 
         readme = (self.root / 'README.md').read_text(encoding='utf-8')
         self.assertIn(f'releases/tag/v{version}', readme)
@@ -114,6 +114,21 @@ class Declarations(unittest.TestCase):
         packaging = (self.root / 'experiments/package_release.py').read_text(encoding='utf-8')
         self.assertIn('CITATION.cff', packaging)
         self.assertNotRegex(packaging, r'KSBC-RAG-v\d+\.\d+\.\d+')
+
+        # Publication identifiers must agree across citation, deposit metadata,
+        # README and release notes, and must remain manuscript DOIs only.
+        self.assertIn('doi: "10.5281/zenodo.24648831"', citation)
+        self.assertIn('10.5281/zenodo.24648830', citation)
+        self.assertIn('https://orcid.org/0009-0007-1515-4773', citation)
+        self.assertIn('license: "CC-BY-4.0"', citation)
+        self.assertEqual(zenodo['creators'][0].get('orcid'), '0009-0007-1515-4773')
+        doi_relations = {r['identifier'] for r in zenodo['related_identifiers'] if r['scheme'] == 'doi'}
+        self.assertIn('10.5281/zenodo.24648830', doi_relations)
+        self.assertIn('10.5281/zenodo.24648831', readme)
+        self.assertIn('10.5281/zenodo.24648830', readme)
+        self.assertIn('https://orcid.org/0009-0007-1515-4773', readme)
+        self.assertNotIn('No DOI is assigned', readme)
+        self.assertIn('10.5281/zenodo.24648831', notes.read_text(encoding='utf-8'))
 
     def test_social_preview_is_a_1280_by_640_png(self):
         data = (self.root / 'docs/assets/social-preview.png').read_bytes()[:33]

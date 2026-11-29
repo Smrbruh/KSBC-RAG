@@ -64,6 +64,28 @@ environments were not exercised in this audit. The verified path uses Tectonic.
 repository PDF; the unmodified supplied PDF remains in `research/original/`.
 PDF bytes can vary across engines; tests do not assert cross-engine hash equality.
 
+## Archived publication
+
+The manuscript is archived as a Zenodo preprint: version DOI
+[`10.5281/zenodo.24648831`](https://doi.org/10.5281/zenodo.24648831), concept DOI
+[`10.5281/zenodo.24648830`](https://doi.org/10.5281/zenodo.24648830), author ORCID
+[`0009-0007-1515-4773`](https://orcid.org/0009-0007-1515-4773). The archived file
+`KSBC-RAG-v0.1.1.pdf` is byte-identical to the release asset
+(MD5 `aaf9bde1c2eb878926a5f46528f55c1c`), so a rebuild can be compared against the
+deposit:
+
+```sh
+python - <<'PY'
+import hashlib, urllib.request
+url = 'https://zenodo.org/api/records/24648831/files/KSBC-RAG-v0.1.1.pdf/content'
+data = urllib.request.urlopen(url, timeout=60).read()
+print(len(data), hashlib.md5(data).hexdigest())
+PY
+```
+
+The DOI covers the manuscript preprint only; it is not a software DOI, and no DOI
+is assigned to the code, data or release assets.
+
 ## Release artifacts
 
 ```sh

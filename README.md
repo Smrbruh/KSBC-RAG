@@ -5,12 +5,15 @@
 ### Beyond Relevance: Knowledge-State-Aware Context Optimization<br>for Signal-Driven Retrieval-Augmented Generation
 
 **Bakdaulet Sotsial**  
+[ORCID 0009-0007-1515-4773](https://orcid.org/0009-0007-1515-4773)  
 School of Cybersecurity · Astana IT University · Kazakhstan  
 CS-2508
 
 **Preliminary research manuscript · November 2026 · Not peer-reviewed**
 
-[Paper](paper/KSBC-RAG.pdf) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Release v0.1.1](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.1) · [Citation](#citation)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648831.svg)](https://doi.org/10.5281/zenodo.24648831) [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--1515--4773-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-1515-4773)
+
+[Paper](paper/KSBC-RAG.pdf) · [Zenodo preprint](https://doi.org/10.5281/zenodo.24648831) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Release v0.1.1](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.1) · [Citation](#citation)
 
 </div>
 
@@ -20,7 +23,7 @@ CS-2508
 
 KSBC-RAG studies **knowledge-state-aware, budget-constrained retrieval**. Its mathematical core combines relevance with diminishing-return coverage of likely knowledge gaps. This repository contains the manuscript, its mathematical worked example, and a reproducible audit of an existing retrieval benchmark.
 
-> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is the `v0.1.1` prerelease of a preliminary manuscript: not peer-reviewed, not experimentally validated, and carrying no acceptance or DOI claim. See [publication readiness](docs/PUBLICATION_READINESS.md).
+> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is the `v0.1.1` prerelease of a preliminary manuscript archived as a Zenodo preprint (DOI [10.5281/zenodo.24648831](https://doi.org/10.5281/zenodo.24648831)). The DOI records the preprint; it is not peer review, acceptance or experimental validation.
 
 ## Abstract
 
@@ -213,19 +216,44 @@ Negative findings are valid outcomes. No target improvement is presented as achi
 - **Status:** preliminary, non-peer-reviewed research; the full system is proposed, not experimentally validated.
 - **AI assistance:** AI-assisted drafting, literature checking and reproducibility tooling were used. The author is responsible for all scientific claims and for independent verification of the mathematics, sources and results.
 
+## Publication and identifiers
+
+The manuscript is archived as a Zenodo preprint. It remains preliminary and has
+**not** been peer-reviewed.
+
+| Identifier | Value | What it identifies |
+|---|---|---|
+| Version DOI | [10.5281/zenodo.24648831](https://doi.org/10.5281/zenodo.24648831) | The preprint at version 0.1.1 |
+| Concept DOI | [10.5281/zenodo.24648830](https://doi.org/10.5281/zenodo.24648830) | The work across versions; resolves to the latest version |
+| ORCID | [0009-0007-1515-4773](https://orcid.org/0009-0007-1515-4773) | Author identity |
+| Software and data | [github.com/Smrbruh/KSBC-RAG](https://github.com/Smrbruh/KSBC-RAG) · [release v0.1.1](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.1) | Code, attributed data, tests and release assets |
+
+The DOI identifies the **manuscript preprint only**. It is not a software DOI:
+no separate DOI is assigned to the code, data or release assets, which are
+identified by the GitHub repository and its `v0.1.1` release. Cite the version
+DOI for this exact version and the concept DOI when referring to the work across
+versions. A DOI does not imply peer review, acceptance or validation.
+
 ## Citation
 
 ```bibtex
-@unpublished{sotsial2026ksbcrag,
-  author = {Bakdaulet Sotsial},
-  title  = {Beyond Relevance: Knowledge-State-Aware Context Optimization
-            for Signal-Driven Retrieval-Augmented Generation},
-  year   = {2026},
-  note   = {Preliminary research manuscript, version 0.1.1; not peer-reviewed},
-  url    = {https://github.com/Smrbruh/KSBC-RAG}
+@misc{sotsial2026ksbcrag,
+  author       = {Sotsial, Bakdaulet},
+  title        = {Beyond Relevance: Knowledge-State-Aware Context Optimization
+                  for Signal-Driven Retrieval-Augmented Generation},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {0.1.1},
+  doi          = {10.5281/zenodo.24648831},
+  url          = {https://doi.org/10.5281/zenodo.24648831},
+  note         = {Preprint; not peer-reviewed. ORCID 0009-0007-1515-4773}
 }
 ```
 
-Use [CITATION.cff](CITATION.cff) for citation metadata. Credit DärisAI separately when using its benchmark. **No DOI is assigned**; [Zenodo preparation](docs/ZENODO.md) contains no fabricated identifier.
+Use [CITATION.cff](CITATION.cff) for citation metadata; it lists the Zenodo
+preprint as the preferred citation with both the version and concept DOIs.
+Credit DärisAI separately when using its benchmark. The [Zenodo record](docs/ZENODO.md)
+and the [verification log](docs/VERIFICATION.md) document how the identifiers were
+checked; none is fabricated or reserved.
 
 **Licensing:** independently owned code is Apache-2.0; independently owned manuscript material is CC BY 4.0; reused DärisAI benchmark material retains its MIT license and attribution. See [LICENSE](LICENSE), [NOTICE](NOTICE) and the [rights audit](docs/LICENSING.md).

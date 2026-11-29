@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Record the published Zenodo preprint and the author's ORCID in `README.md`,
+  `CITATION.cff`, `.zenodo.json` and the publication documentation.
+- Distinguish the manuscript DOI (version `10.5281/zenodo.24648831`, concept
+  `10.5281/zenodo.24648830`) from software release identifiers; no software DOI
+  is claimed.
+- No version bump, tag or release is created for this metadata integration, and
+  no scientific content changes.
+
 ## 0.1.1 — documentation and reproducibility maintenance, 2026-11-29
 
 - Fix GitHub Markdown math rendering. GitHub's parser unescapes `\{`/`\}` before

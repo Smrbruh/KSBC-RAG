@@ -1,15 +1,16 @@
 {
-  "title": "KSBC-RAG: Research Manuscript and Mathematical Foundations",
+  "title": "Beyond Relevance: Knowledge-State-Aware Context Optimization for Signal-Driven Retrieval-Augmented Generation",
   "upload_type": "publication",
-  "publication_type": "workingpaper",
+  "publication_type": "preprint",
   "publication_date": "2026-11-29",
   "language": "eng",
-  "description": "Preliminary, non-peer-reviewed research manuscript and reproducibility companion. The full KSBC-RAG architecture is proposed; included evidence is a retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Independently owned manuscript material is licensed CC BY 4.0. Independently owned code is licensed Apache-2.0. Reused DarisAI benchmark material remains under its upstream MIT license, with attribution preserved. No external funding; the author declares no competing interests. The work is not experimentally validated and has not been peer reviewed. Version 0.1.1 is a documentation and reproducibility maintenance release: it corrects GitHub Markdown math rendering and version metadata, and leaves the manuscript, methodology and results unchanged from 0.1.0.",
-  "notes": "Code in this release is licensed Apache-2.0; the manuscript is licensed CC BY 4.0; reused DarisAI material remains MIT (Copyright (c) 2026 DarisAI contributors, pinned revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc). AI-assisted drafting, literature checking and reproducibility tooling were used; the author is responsible for all scientific claims and for independent verification of the mathematics, sources and results. No DOI is asserted by the repository; a DOI exists only if Zenodo actually records it. This record supersedes version 0.1.0, which remains archived and unchanged.",
+  "description": "Preliminary, non-peer-reviewed research manuscript and reproducibility companion. The full KSBC-RAG architecture is proposed; included evidence is a retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Independently owned manuscript material is licensed CC BY 4.0. Independently owned code is licensed Apache-2.0. Reused DarisAI benchmark material remains under its upstream MIT license, with attribution preserved. No external funding; the author declares no competing interests. The work is not experimentally validated and has not been peer reviewed. Version 0.1.1 is a documentation and reproducibility maintenance release: it corrects GitHub Markdown math rendering and version metadata, and leaves the manuscript, methodology and results unchanged from the previous release. Version DOI 10.5281/zenodo.24648831; concept DOI 10.5281/zenodo.24648830.",
+  "notes": "Code in this release is licensed Apache-2.0; the manuscript is licensed CC BY 4.0; reused DarisAI material remains MIT (Copyright (c) 2026 DarisAI contributors, pinned revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc). AI-assisted drafting, literature checking and reproducibility tooling were used; the author is responsible for all scientific claims and for independent verification of the mathematics, sources and results. Version 0.1.1 is archived under version DOI 10.5281/zenodo.24648831; the concept DOI 10.5281/zenodo.24648830 tracks the work across versions. The DOI identifies the manuscript preprint, not the software.",
   "creators": [
     {
       "name": "Sotsial, Bakdaulet",
-      "affiliation": "School of Cybersecurity, Astana IT University, Kazakhstan"
+      "affiliation": "School of Cybersecurity, Astana IT University, Kazakhstan",
+      "orcid": "0009-0007-1515-4773"
     }
   ],
   "version": "0.1.1",
@@ -17,8 +18,12 @@
   "license": "cc-by-4.0",
   "keywords": [
     "retrieval-augmented generation",
-    "submodular optimization",
+    "knowledge tracing",
     "educational AI",
+    "temporal retrieval",
+    "submodular optimization",
+    "token budgets",
+    "privacy",
     "reproducible research"
   ],
   "related_identifiers": [
@@ -28,9 +33,16 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.0",
-      "relation": "isNewVersionOf",
-      "scheme": "url"
+      "identifier": "https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.1",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24648830",
+      "relation": "isVersionOf",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://github.com/Nurzhigittt/project-darisai/tree/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc",

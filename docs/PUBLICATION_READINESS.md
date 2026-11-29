@@ -2,8 +2,9 @@
 
 Gate cleared for the v0.1.1 documentation and reproducibility maintenance release
 on 2026-11-29; the verification record is in [VERIFICATION.md](VERIFICATION.md).
-The repository is public, `v0.1.0` remains published and unchanged, and `v0.1.1`
-is published as a GitHub prerelease.
+The repository is public, `v0.1.0` remains published and unchanged, `v0.1.1` is
+published as a GitHub prerelease, and the manuscript is archived as a Zenodo
+preprint with a version DOI and a concept DOI.
 
 - [x] Preserve the supplied manuscript, scientific content and authorship.
 - [x] Verify the source benchmark's pinned MIT notice and preserve attribution.
@@ -22,8 +23,25 @@ is published as a GitHub prerelease.
       so it remains a web-UI step: *Settings → Social preview → Upload an image*.
       The prepared 1280×640 PNG is attached to the releases and committed at
       `docs/assets/social-preview.png`.
-- [ ] Enable Zenodo integration. This requires the repository owner's Zenodo
-      account; no DOI has been minted, reserved or fabricated.
+- [x] Publish the manuscript as a Zenodo preprint and record its identifiers.
+      Published 2026-11-29; version DOI `10.5281/zenodo.24648831`, concept DOI
+      `10.5281/zenodo.24648830`, ORCID `0009-0007-1515-4773`.
+
+## Publication identifiers
+
+Verified against the Zenodo record and the ORCID public API on 2026-11-29:
+
+| Identifier | Value | Identifies |
+|---|---|---|
+| Version DOI | `10.5281/zenodo.24648831` | Zenodo preprint, version 0.1.1 |
+| Concept DOI | `10.5281/zenodo.24648830` | The work across versions |
+| ORCID | `0009-0007-1515-4773` | Author identity |
+| Software | GitHub repository and release `v0.1.1` | Code, data and release assets; no software DOI |
+
+The DOI belongs to the manuscript preprint. It is not a software DOI, and no DOI
+is assigned to the code, data or release assets. The Zenodo record archives
+`KSBC-RAG-v0.1.1.pdf`, whose MD5 matches the release asset exactly. A DOI does
+not imply peer review, acceptance or validation.
 
 ## Confirmed author declarations
 
@@ -33,6 +51,7 @@ Applied on 2026-11-29 and reflected consistently in `LICENSE`, `NOTICE`,
 | Declaration | Value |
 |---|---|
 | Author | Bakdaulet Sotsial |
+| ORCID | 0009-0007-1515-4773 |
 | Affiliation | School of Cybersecurity, Astana IT University, Kazakhstan |
 | Group | CS-2508 |
 | Authorship | Sole author |
