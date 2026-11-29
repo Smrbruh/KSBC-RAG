@@ -1,22 +1,35 @@
 KSBC-RAG licensing scope
 ========================
 
-New repository infrastructure (tests, figure generators, packaging scripts,
-workflows and independently written repository documentation) is provided under
-Apache-2.0; see LICENSES/Apache-2.0.txt.
+Copyright (c) 2026 Bakdaulet Sotsial. This repository distributes three distinct
+bodies of material under three licenses. Each license applies only to the
+material named for it; no license replaces or weakens another.
 
-The supplied manuscript and scripts have no license notice in their original
-archive. Author ownership and authority to license these materials have not yet
-been confirmed. Their proposed licenses are CC BY 4.0 for independently owned
-manuscript materials and Apache-2.0 for independently owned code. The enclosed
-license texts do not themselves grant rights to these pending materials.
+1. Independently owned code and repository infrastructure — Apache-2.0
+   The manuscript's original Python scripts (experiments/reanalyse.py,
+   experiments/worked_example.py), repository infrastructure (tests, figure
+   generators, verification and packaging scripts, CI workflows) and
+   independently written repository documentation are licensed under the
+   Apache License, Version 2.0. Full text: LICENSES/Apache-2.0.txt.
+   Copyright (c) 2026 Bakdaulet Sotsial.
 
-Pending author confirmation: paper/*, research/original/*,
-experiments/reanalyse.py and experiments/worked_example.py, and derivatives of
-manuscript expression in README.md and docs/assets/*.
+2. Independently owned manuscript material — CC BY 4.0
+   The manuscript source and PDF (paper/main.tex, paper/KSBC-RAG.pdf), the
+   figures and diagrams derived from it (docs/assets/*), and manuscript-derived
+   prose in README.md and docs/ are licensed under the Creative Commons
+   Attribution 4.0 International license. Full text: LICENSES/CC-BY-4.0.txt.
 
-Third-party data and derived benchmark figures retain the upstream MIT terms,
-Copyright (c) 2026 DärisAI contributors. See LICENSES/MIT-DarisAI.txt and NOTICE.
-No repository-wide license replaces these third-party terms.
+   Attribution: Bakdaulet Sotsial, "Beyond Relevance: Knowledge-State-Aware
+   Context Optimization for Signal-Driven Retrieval-Augmented Generation",
+   KSBC-RAG v0.1.0, https://github.com/Smrbruh/KSBC-RAG (CC BY 4.0).
 
-See docs/LICENSING.md for the rights audit and publication gate.
+3. Reused DärisAI benchmark material — MIT, third party and unchanged
+   datasets/darisai/*, the research/original/ archive copy, the archived
+   reanalysis values and the benchmark plots derived from them remain under the
+   upstream MIT license, Copyright (c) 2026 DärisAI contributors, pinned at
+   revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc. Full text:
+   LICENSES/MIT-DarisAI.txt. See NOTICE.
+
+The author has confirmed sole authorship of the supplied manuscript and the two
+original scripts and authority to license them under the terms above. This
+confirmation is recorded in docs/LICENSING.md with the rights audit.

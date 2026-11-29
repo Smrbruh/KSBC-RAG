@@ -1,6 +1,8 @@
 """Scientific regression checks for the actual included calculations."""
 from pathlib import Path
 import itertools
+import json
+import struct
 import sys
 import unittest
 
@@ -48,6 +50,52 @@ class ConstructedExample(unittest.TestCase):
                         ds = toy.utility(s | {e}) - toy.utility(s)
                         dt = toy.utility(t | {e}) - toy.utility(t)
                         self.assertGreaterEqual(ds + 1e-12, dt)
+
+class Declarations(unittest.TestCase):
+    """The author's confirmed declarations must agree across every metadata file."""
+
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+
+    def test_licenses_and_declarations_are_consistent(self):
+        licence = (self.root / 'LICENSE').read_text(encoding='utf-8')
+        for phrase in ('Apache-2.0', 'CC BY 4.0', 'MIT', 'Bakdaulet Sotsial'):
+            self.assertIn(phrase, licence)
+        self.assertNotIn('not yet been confirmed', licence)
+        self.assertNotIn('Pending author confirmation', licence)
+
+        notice = (self.root / 'NOTICE').read_text(encoding='utf-8')
+        for phrase in ('MIT License', 'DärisAI contributors', 'no external funding',
+                       'declares no competing interests', 'AI-assisted'):
+            self.assertIn(phrase, notice)
+
+        citation = (self.root / 'CITATION.cff').read_text(encoding='utf-8')
+        self.assertIn('license: "Apache-2.0"', citation)
+        self.assertIn('CC BY 4.0', citation)
+        self.assertIn('Sotsial', citation)
+
+        zenodo = json.loads((self.root / '.zenodo.json').read_text(encoding='utf-8'))
+        self.assertEqual(zenodo['access_right'], 'open')
+        self.assertEqual(zenodo['license'], 'cc-by-4.0')
+        self.assertEqual(zenodo['creators'][0]['name'], 'Sotsial, Bakdaulet')
+        self.assertNotIn('access_conditions', zenodo)
+
+        tex = (self.root / 'paper/main.tex').read_text(encoding='utf-8')
+        for phrase in ('No external funding', 'declares no competing interests',
+                       'Apache-2.0', 'CC BY 4.0', 'AI-assisted drafting'):
+            self.assertIn(phrase, tex)
+        self.assertNotIn('Not yet verified', tex)
+
+        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        self.assertNotIn('pending author', readme.lower())
+        self.assertIn('Declarations', readme)
+
+    def test_social_preview_is_a_1280_by_640_png(self):
+        data = (self.root / 'docs/assets/social-preview.png').read_bytes()[:33]
+        self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+        self.assertEqual(struct.unpack('>II', data[16:24]), (1280, 640))
+        self.assertLess((self.root / 'docs/assets/social-preview.png').stat().st_size, 1_000_000)
+
 
 class Integrity(unittest.TestCase):
     def test_archive_projection_outputs_and_links(self):

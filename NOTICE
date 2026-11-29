@@ -1,10 +1,13 @@
-KSBC-RAG вЂ” research manuscript and reproducibility companion
+KSBC-RAG — research manuscript and reproducibility companion
+Copyright (c) 2026 Bakdaulet Sotsial.
 Manuscript author: Bakdaulet Sotsial
-School of Cybersecurity, Astana IT University, Kazakhstan; CS-2508
+School of Cybersecurity, Astana IT University, Kazakhstan; group CS-2508
 
-The existing DГ¤risAI prototype and benchmark are the work of the original
-DГ¤risAI contributors. KSBC-RAG does not claim their authorship or endorsement.
-Copyright (c) 2026 DГ¤risAI contributors; MIT License.
+THIRD-PARTY ATTRIBUTION
+
+The existing DärisAI prototype and benchmark are the work of the original
+DärisAI contributors. KSBC-RAG does not claim their authorship or endorsement.
+Copyright (c) 2026 DärisAI contributors; MIT License.
 Source: https://github.com/Nurzhigittt/project-darisai
 Pinned revision: 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc
 
@@ -13,7 +16,29 @@ retrieval_rows.csv (projection supplied with the manuscript), the corresponding
 original archive copy, reanalysis values, and benchmark plots derived from them.
 The projection omits queries, scores and ancillary metadata; rankings and
 relevance sets are unchanged except the working projection corrects ret-03
-lexical rank 4 from 11 to 15 to match upstream (metrics unchanged). The original field recall@4 denotes Hit@4;
-this repository separately calculates macro Recall@4.
+lexical rank 4 from 11 to 15 to match upstream (metrics unchanged). The original
+field recall@4 denotes Hit@4; this repository separately calculates macro Recall@4.
 
 Retain LICENSES/MIT-DarisAI.txt with redistributed copies of these materials.
+
+LICENSING
+
+Independently owned code is licensed under Apache-2.0. Independently owned
+manuscript material is licensed under CC BY 4.0. Reused DärisAI material remains
+under the MIT license above. See LICENSE for the per-material scope and
+docs/LICENSING.md for the rights audit. Citation metadata is in CITATION.cff.
+
+DECLARATIONS
+
+Funding: this research received no external funding.
+Competing interests: the author declares no competing interests.
+Status: preliminary, non-peer-reviewed research; the full KSBC-RAG system is
+proposed, not implemented or experimentally validated here.
+
+AI-ASSISTANCE DISCLOSURE
+
+AI-assisted drafting, literature checking and reproducibility tooling were used
+in preparing this repository. The author is responsible for all scientific
+claims and for independent verification of the mathematics, sources and results.
+No result, citation or metric in this repository was generated or invented by an
+AI system; every reported value is recomputed by the included scripts.

@@ -10,7 +10,7 @@ CS-2508
 
 **Preliminary research manuscript · November 2026 · Not peer-reviewed**
 
-[Paper](paper/KSBC-RAG.pdf) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Citation](#citation)
+[Paper](paper/KSBC-RAG.pdf) · [LaTeX](paper/main.tex) · [Results](results/README.md) · [Reproduce](docs/REPRODUCIBILITY.md) · [Release v0.1.0](https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.0) · [Citation](#citation)
 
 </div>
 
@@ -20,7 +20,7 @@ CS-2508
 
 KSBC-RAG studies **knowledge-state-aware, budget-constrained retrieval**. Its mathematical core combines relevance with diminishing-return coverage of likely knowledge gaps. This repository contains the manuscript, its mathematical worked example, and a reproducible audit of an existing retrieval benchmark.
 
-> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is a private release candidate pending [author and licensing confirmation](docs/PUBLICATION_READINESS.md).
+> **Evidence boundary:** the full KSBC-RAG architecture is proposed. The executable artifacts recompute archived DärisAI rankings and verify a constructed three-chunk example. They do not run an adaptive tutor or measure learning gains. This is the `v0.1.0` prerelease of a preliminary manuscript: not peer-reviewed, not experimentally validated, and carrying no acceptance or DOI claim. See [publication readiness](docs/PUBLICATION_READINESS.md).
 
 ## Abstract
 
@@ -190,7 +190,7 @@ tests/         Metric, integrity and mathematical regression checks
 - **Model assumptions:** mastery estimates and prerequisite graphs can be wrong. Coverage is not mastery; confusion is not an incorrect answer.
 - **Optimization:** fixed nonnegative scores are required. Costs need validation after serialization. The general selector is not implemented here.
 - **Scope and safety:** no measured corpus-scale latency, cost savings, privacy guarantee or deployment readiness. Pseudonymity does not establish anonymity.
-- **Publication:** unreviewed manuscript; funding and conflict declarations remain unverified. A bibliography year discrepancy is documented separately.
+- **Publication:** unreviewed manuscript. Funding (none) and competing interests (none) are declared by the author. A bibliography year discrepancy is documented separately.
 
 ## Research roadmap
 
@@ -201,6 +201,17 @@ tests/         Metric, integrity and mathematical regression checks
 5. After ethics approval, preregister a learner study with independent post-tests, transfer and delayed retention endpoints.
 
 Negative findings are valid outcomes. No target improvement is presented as achieved.
+
+## Declarations
+
+- **Author:** Bakdaulet Sotsial, School of Cybersecurity, Astana IT University, Kazakhstan, group CS-2508 — sole author.
+- **Funding:** no external funding.
+- **Competing interests:** the author declares none.
+- **Code license:** Apache-2.0 for independently owned code.
+- **Manuscript license:** CC BY 4.0 for independently owned manuscript material.
+- **Third-party material:** the DärisAI prototype and benchmark remain MIT; attribution is preserved in [NOTICE](NOTICE).
+- **Status:** preliminary, non-peer-reviewed research; the full system is proposed, not experimentally validated.
+- **AI assistance:** AI-assisted drafting, literature checking and reproducibility tooling were used. The author is responsible for all scientific claims and for independent verification of the mathematics, sources and results.
 
 ## Citation
 
@@ -217,4 +228,4 @@ Negative findings are valid outcomes. No target improvement is presented as achi
 
 Use [CITATION.cff](CITATION.cff) for citation metadata. Credit DärisAI separately when using its benchmark. **No DOI is assigned**; [Zenodo preparation](docs/ZENODO.md) contains no fabricated identifier.
 
-**Licensing:** new infrastructure is Apache-2.0; benchmark material retains MIT attribution. Apache-2.0 for supplied code and CC BY 4.0 for independently owned manuscript materials are prepared pending author authority confirmation. See [LICENSE](LICENSE), [NOTICE](NOTICE) and the [rights audit](docs/LICENSING.md).
+**Licensing:** independently owned code is Apache-2.0; independently owned manuscript material is CC BY 4.0; reused DärisAI benchmark material retains its MIT license and attribution. See [LICENSE](LICENSE), [NOTICE](NOTICE) and the [rights audit](docs/LICENSING.md).

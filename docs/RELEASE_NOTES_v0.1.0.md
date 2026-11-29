@@ -1,6 +1,6 @@
 # KSBC-RAG v0.1.0 — Research Manuscript & Mathematical Foundations
 
-**Private draft release. Preliminary research manuscript; not peer-reviewed.**
+**Prerelease. Preliminary research manuscript; not peer-reviewed.**
 
 Bakdaulet Sotsial · School of Cybersecurity, Astana IT University, Kazakhstan · CS-2508.
 
@@ -40,13 +40,27 @@ general superiority is asserted. The toy optimum A+C has utility 1.260 and costs
 
 Original archive files are retained byte-for-byte with SHA-256 hashes. The working
 CSV corrects ret-03 lexical rank 4 from segment 11 to 15 to match the pinned JSON;
-none of the aggregate metrics changes. A single layout-only LaTeX edit removes
-an orphan declarations page. No scientific content or authorship is replaced.
+none of the aggregate metrics changes. The maintained LaTeX source differs from
+the supplied archive only by one layout-only edit (removing an orphan declarations
+page break) and the author's confirmed declaration update. No scientific content
+or authorship is replaced.
 
 DärisAI contributors retain credit for the prototype and benchmark. Pinned source:
 `8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc`; the original MIT notice is included.
 The BKT bibliography date differs between Springer (1994) and Crossref (1995);
 the manuscript's 1995 value is preserved and the discrepancy is documented.
+
+## Declarations
+
+Author: Bakdaulet Sotsial, sole author, School of Cybersecurity, Astana IT
+University, Kazakhstan, group CS-2508.
+Funding: no external funding.
+Competing interests: the author declares none.
+Licensing: independently owned code is Apache-2.0; independently owned manuscript
+material is CC BY 4.0; reused DärisAI material remains MIT with attribution.
+AI assistance: AI-assisted drafting, literature checking and reproducibility
+tooling were used; the author is responsible for all scientific claims and for
+independent verification of the mathematics, sources and results.
 
 ## Assets and reproduction
 
@@ -55,7 +69,8 @@ the manuscript's 1995 value is preserved and the discrepancy is documented.
   citation and scoped license notices.
 - `KSBC-RAG-v0.1.0-reproducibility.zip`: manuscript, original files, attributed
   data, scripts, tests, figures, audit and CI workflow.
-- `SHA256SUMS`: digests of the three release assets.
+- `SHA256SUMS`: digests of all four release assets.
+- `social-preview.png`: 1280×640 repository social-preview image.
 
 Run `python experiments/verify.py` and
 `python -m unittest discover -s tests -v` after extracting the reproducibility
@@ -64,23 +79,16 @@ reproducibility guide for pinned plotting dependencies and Tectonic 0.17.0.
 
 ## Validation and limits
 
-Six local tests pass. GitHub Actions verifies calculations on Python 3.10, 3.12
-and 3.14, regenerates figures and compiles the manuscript. No embedding model or
-LLM is rerun. Language and evaluation split are confounded, labels are not
-independent, and temporal offsets derive from relevant segments. Learning gains,
-scalability and calibrated learner-state inference remain untested.
+Eight local tests pass, including a licensing/declaration consistency check.
+GitHub Actions verifies calculations on Python 3.10, 3.12 and 3.14, regenerates
+figures and compiles the manuscript. No embedding model or LLM is rerun. Language
+and evaluation split are confounded, labels are not independent, and temporal
+offsets derive from relevant segments. Learning gains, scalability and calibrated
+learner-state inference remain untested.
 
-GitHub's rendered README HTML contains the expected native math and picture
-elements. Browser visual review and social-preview upload are blocked by the
-local Computer Use URL-verification failure; the 1280×640 image is supplied.
+## Publication status
 
-## Publication and licensing gate
-
-New infrastructure uses Apache-2.0; reused DärisAI material retains MIT notices.
-Licensing the supplied manuscript under CC BY 4.0 and supplied scripts under
-Apache-2.0 awaits confirmation of author ownership/authority. Author approval of
-this release and the preliminary funding/conflict declarations is also pending.
-The repository remains private and this release remains a draft.
-
-Zenodo metadata and instructions are prepared. Integration is not enabled and
-no DOI has been minted or reserved. No acceptance, peer review or DOI is implied.
+The repository is public and this is a prerelease, not a peer-reviewed
+publication and not an acceptance. The repository social-preview setting is
+web-UI only: GitHub exposes no API for it, so the image is committed and attached
+here. Zenodo metadata is prepared; no DOI has been minted, reserved or implied.

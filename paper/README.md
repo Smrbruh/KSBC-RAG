@@ -11,3 +11,6 @@ Preliminary research manuscript, not peer-reviewed. No conference acceptance is 
 
 The original source and original PDF are preserved in `research/original/`.
 All bibliography entries and figures are embedded in `main.tex`.
+
+Licensed CC BY 4.0; reused DärisAI benchmark material remains MIT. The author
+declares no external funding and no competing interests.

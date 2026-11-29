@@ -40,9 +40,13 @@ in Matplotlib outputs. Diagram SVGs are generated from documented architecture.
 
 ## LaTeX
 
-The maintained source preserves the supplied content. A single layout-only edit
-replaces a forced page break before references to avoid an orphan declarations page.
-Bibliography and TikZ figures are embedded; there is no external `.bib` file.
+The maintained source preserves the supplied content. Two documented changes are
+applied: a layout-only edit replacing a forced page break before references to
+avoid an orphan declarations page, and the author's confirmed declaration update
+(funding, competing interests, licensing and AI assistance). Scientific content is
+unchanged; `experiments/verify.py` enforces exactly these two edits and rejects any
+other difference from the archived source. Bibliography and TikZ figures are
+embedded; there is no external `.bib` file.
 
 With Tectonic 0.17.0 on PATH:
 
@@ -67,8 +71,9 @@ python experiments/package_release.py
 ```
 
 Requires a successful build. Creates `dist/KSBC-RAG-v0.1.0.pdf`, a LaTeX source
-archive, a reproducibility archive and SHA256SUMS. Packaging never publishes a
-release. The package retains scoped licenses, provenance and original sources.
+archive, a reproducibility archive, the 1280×640 `social-preview.png` and a
+`SHA256SUMS` digest list covering all four. Packaging never changes GitHub release
+state. The package retains scoped licenses, provenance and original sources.
 
 ## Interpretation
 

@@ -16,6 +16,7 @@ privacy assessment. Never submit identifiable learner data or credentials.
 Changes to claims require supporting results and a discussion of limitations.
 Do not report a constructed example as an empirical experiment.
 
-Contributors must have authority to contribute. Independently owned new code
-uses Apache-2.0. Manuscript licensing is pending author confirmation; see
+Contributors must have authority to contribute. Independently owned code is
+licensed Apache-2.0 and independently owned manuscript material CC BY 4.0; reused
+third-party material keeps its own license and attribution. See
 [licensing](docs/LICENSING.md). Third-party notices must remain intact.

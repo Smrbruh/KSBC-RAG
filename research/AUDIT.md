@@ -40,7 +40,7 @@ preserved without modification in original/.
 The normalization, monotonicity and submodularity proof is valid under the
 stated fixed-score assumptions. Negative weights, coverage outside [0,1], or
 selection-dependent scores are outside the claim. The manuscript correctly
-does not give its simple greedy method the classical 1в€’1/e guarantee.
+does not give its simple greedy method the classical 1−1/e guarantee.
 Exhaustive subset tests on the toy example are regression checks, not a general proof.
 The O(Kmn) time claim assumes cached coverage products and a dense candidate-by-concept
 matrix; it is a proposed implementation analysis, not a measured runtime.
@@ -51,19 +51,19 @@ matrix; it is a proposed implementation analysis, not a measured runtime.
   match the pinned upstream JSON exactly; hashes are recorded in the data provenance.
 - Five method triples reproduce the manuscript's table to four decimal places.
 - Hit counts are 21, 24, 20, 26, 26 in manuscript table order.
-- Temporal versus dense hit improvement: (26в€’21)/30 = 16.6667 percentage points.
+- Temporal versus dense hit improvement: (26−21)/30 = 16.6667 percentage points.
 - Temporal versus hybrid: equal hits; MRR difference +0.0777778; recall difference
-  в€’0.0277778. Both hit 9/10 Kazakh holdout queries.
+  −0.0277778. Both hit 9/10 Kazakh holdout queries.
 - Ten queries per language; RU and EN entirely tune, KK entirely holdout.
 - Constructed utilities: A=.370, B=.340, C=.890, AB=.566, AC=1.260, BC=1.230.
   AC is the exact feasible optimum (580 tokens); the greedy example agrees.
-- The 10,000 Г— 8,000 = 80 million token example is arithmetic under an assumed
+- The 10,000 × 8,000 = 80 million token example is arithmetic under an assumed
   source length, not a measured corpus or scalability experiment.
 - Proposed 1k/2k/4k/8k budgets and study conditions are plans, not achieved results.
 
 The pinned upstream configuration confirms 384-dimensional multilingual E5,
 16 dense/lexical candidates, top four, RRF constant 60, weights 1/1/.35,
-в€’90/+10-second temporal window and 12,000-character runtime cap. The runtime
+−90/+10-second temporal window and 12,000-character runtime cap. The runtime
 retriever and settings were inspected as source, not executed. The archived
 evaluation's in-memory ranking is distinct from PostgreSQL retrieval and full
 runtime context construction. No new embedding or language-model inference occurred.
@@ -73,6 +73,9 @@ runtime context construction. No new embedding or language-model inference occur
 Bibliographic existence and metadata are checked in [REFERENCES.md](REFERENCES.md).
 This is not a systematic review, replication of related papers, ethics approval,
 copyright ownership certification or author sign-off. Two publication-date records
-disagree for BKT. Funding and conflict declarations remain explicitly unverified.
-Claims of learner benefit, privacy protection, latency or broad multilingual
-generalization cannot be validated by the supplied artifacts and are not asserted.
+disagree for BKT. The author has since declared no external funding and no
+competing interests; those declarations are recorded in the manuscript and
+[publication readiness](../docs/PUBLICATION_READINESS.md), and they are not an
+independent financial audit. Claims of learner benefit, privacy protection,
+latency or broad multilingual generalization cannot be validated by the supplied
+artifacts and are not asserted.

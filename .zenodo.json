@@ -2,7 +2,10 @@
   "title": "KSBC-RAG: Research Manuscript and Mathematical Foundations",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "Preliminary, non-peer-reviewed manuscript and reproducibility companion. Full KSBC-RAG architecture is proposed; included evidence is retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Draft metadata; author licensing approval pending.",
+  "publication_date": "2026-11-29",
+  "language": "eng",
+  "description": "Preliminary, non-peer-reviewed research manuscript and reproducibility companion. The full KSBC-RAG architecture is proposed; included evidence is a retrospective reanalysis of the credited DarisAI benchmark and a constructed mathematical example. Independently owned manuscript material is licensed CC BY 4.0. Independently owned code is licensed Apache-2.0. Reused DarisAI benchmark material remains under its upstream MIT license, with attribution preserved. No external funding; the author declares no competing interests. The work is not experimentally validated and has not been peer reviewed.",
+  "notes": "Code in this release is licensed Apache-2.0; the manuscript is licensed CC BY 4.0; reused DarisAI material remains MIT (Copyright (c) 2026 DarisAI contributors, pinned revision 8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc). AI-assisted drafting, literature checking and reproducibility tooling were used; the author is responsible for all scientific claims and for independent verification of the mathematics, sources and results. No DOI is asserted by the repository; a DOI exists only if Zenodo actually records it.",
   "creators": [
     {
       "name": "Sotsial, Bakdaulet",
@@ -10,8 +13,8 @@
     }
   ],
   "version": "0.1.0",
-  "access_right": "restricted",
-  "access_conditions": "Private preparation pending author approval and licensing confirmation.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "keywords": [
     "retrieval-augmented generation",
     "submodular optimization",

@@ -18,7 +18,42 @@ def verify():
         assert hashlib.sha256((ROOT / 'research/original' / name).read_bytes()).hexdigest() == expected, name
     original = (ROOT / 'research/original/main.tex').read_text(encoding='utf-8')
     maintained = (ROOT / 'paper/main.tex').read_text(encoding='utf-8')
-    assert maintained == original.replace('\\clearpage', '% Layout-only revision: avoid an orphan declarations page before references.\n\\par\\bigskip')
+
+    # The maintained manuscript may differ from the supplied archive only by the
+    # documented layout fix and the author's confirmed declaration update. Every
+    # other character of scientific content must be identical.
+    authorised_edits = [
+        (
+            r'\clearpage',
+            '% Layout-only revision: avoid an orphan declarations page before references.\n\\par\\bigskip',
+        ),
+        (
+            r'\textbf{Authorship:} Bakdaulet Sotsial is the sole author of this manuscript.',
+            r'\textbf{Authorship:} Bakdaulet Sotsial (School of Cybersecurity, Astana IT University, '
+            r'Kazakhstan; group CS-2508) is the sole author of this manuscript.',
+        ),
+        (
+            r"\textbf{Funding and competing interests:} Not yet verified; the author must complete "
+            r"these declarations before submission. \textbf{Manuscript status:} Unreviewed "
+            r"research/design manuscript; not accepted or published. AI-assisted drafting and source "
+            r"verification were used; the author must independently review the mathematics, sources "
+            r"and results and follow the target venue's disclosure policy.",
+            r"\textbf{Funding:} No external funding was received. \textbf{Competing interests:} The "
+            r"author declares no competing interests. \textbf{Licensing:} Independently owned code is "
+            r"licensed under Apache-2.0 and independently owned manuscript material under CC BY 4.0; "
+            r"reused D\"arisAI material remains under its MIT licence with attribution preserved. "
+            r"\textbf{Manuscript status:} Preliminary, non-peer-reviewed research/design manuscript; "
+            r"not accepted or published. AI-assisted drafting, literature checking and reproducibility "
+            r"tooling were used; the author is responsible for all scientific claims, for independent "
+            r"verification of the mathematics, sources and results, and will follow the disclosure "
+            r"policy of any target venue.",
+        ),
+    ]
+    expected = original
+    for before, after in authorised_edits:
+        assert expected.count(before) == 1, 'authorised edit not applicable: ' + before[:60]
+        expected = expected.replace(before, after)
+    assert maintained == expected
     csv_rows = load(ROOT / 'datasets/darisai/retrieval_rows.csv')
     provenance = json.loads((ROOT / 'datasets/darisai/provenance.json').read_text(encoding='utf-8'))
     for filename, digest in provenance['files'].items():
@@ -56,7 +91,7 @@ def verify():
     assert cited <= bib and len(bib) == 15
     labels = set(re.findall(r'\\label\{([^}]+)\}', tex))
     assert set(re.findall(r'\\(?:eqref|ref)\{([^}]+)\}', tex)) <= labels
-    print('PASS: 8 original files; manuscript content preserved (one layout-only change); 30 upstream rows; 5 methods; 2 archived outputs; local links; 15 bibliography entries; LaTeX references.')
+    print('PASS: 8 original files; manuscript content preserved (one layout fix plus the confirmed declaration update); 30 upstream rows; 5 methods; 2 archived outputs; local links; 15 bibliography entries; LaTeX references.')
 
 
 if __name__ == '__main__':

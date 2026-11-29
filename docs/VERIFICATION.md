@@ -1,45 +1,43 @@
 # Release-candidate verification
 
-Checked 2026-11-29. This audit does not establish author approval or peer review.
+Checked 2026-11-29 at the release commit tagged `v0.1.0`. This audit establishes
+technical, scientific and licensing consistency. It does not establish peer
+review, and it does not convert any proposed component into a validated result.
 
 | Check | Result |
 |---|---|
-| Supplied archive | All eight files inspected and preserved byte-for-byte; SHA-256 manifest retained |
+| Supplied archive | All eight files inspected and preserved byte-for-byte; SHA-256 manifest re-verified |
 | Working projection | 30 rows × five methods match pinned JSON after one documented correction |
 | Metrics | All archived stdout and manuscript aggregates reproduced |
-| Constructed example | Exact optimum and greedy output agree; feasible subset and diminishing-returns checks pass |
-| Tests | Six tests pass locally and across Python 3.10/3.12/3.14 in CI |
-| Plot pipeline | Runs from pinned direct dependencies; numeric coordinates match committed JSON |
-| Manuscript | Tectonic 0.17.0 builds seven pages; no undefined references/citations or overfull horizontal boxes |
-| PDF review | All pages rendered; architecture, equations, tables and bibliography inspected locally |
-| SVG and plot review | Light/dark assets generated; local raster inspection; inline presentation attributes support scientific importers |
-| Citation metadata | CITATION.cff validates against the official 1.2.0 JSON schema |
-| Bibliography | Fifteen identifiable sources; BKT publication-year conflict recorded |
-| GitHub README | Server-rendered HTML includes 20 math-renderer elements and four picture groups; local file links verified |
-| Reproducibility archive | ZIP CRC checks and tests pass after extraction to a separate directory |
-| Social preview | 1280×640 PNG generated and visually inspected; not uploaded to repository settings |
-| Publication | Private preparation; release must remain draft pending the documented gate |
+| Constructed example | Exact optimum A+C (1.260 utility, 580/600 tokens) and greedy output agree; feasibility and diminishing-returns checks pass |
+| Tests | Eight local tests pass on Python 3.14.4, including a new licensing/declaration consistency test; CI runs the suite on Python 3.10, 3.12 and 3.14 |
+| Plot pipeline | Regenerated in CI from pinned direct dependencies; numeric coordinates checked against committed JSON |
+| Manuscript | Tectonic 0.17.0 builds seven pages; no undefined references, undefined citations or overfull horizontal boxes |
+| PDF review | Pages rendered and inspected: title page, TikZ architecture, equations (1)–(12), Proposition 1 proof, tables, declarations and bibliography are legible and unclipped |
+| Mathematical statements | Equations, the marginal-gain derivation and the submodularity proof re-checked against the audit; the 1−1/e knapsack guarantee remains explicitly not claimed for the density-greedy procedure |
+| SVG and plot review | Light/dark assets regenerated previously and re-inspected; inline presentation attributes preserved |
+| Citation metadata | `CITATION.cff` validates against the official CFF 1.2.0 JSON schema; `license: Apache-2.0` with CC BY 4.0 for the manuscript stated in the abstract and preferred citation |
+| Deposit metadata | `.zenodo.json` is valid JSON with open access, CC BY 4.0, and no fabricated identifier |
+| Bibliography | Fifteen identifiable sources; BKT publication-year discrepancy recorded |
+| GitHub README | Server-rendered GFM HTML contains four `<picture>` groups, four images and 40 math-renderer spans; local file links verified |
+| Licensing | Apache-2.0 code scope, CC BY 4.0 manuscript scope and MIT third-party scope agree across `LICENSE`, `NOTICE`, `CITATION.cff`, `.zenodo.json`, `README.md` and the manuscript declarations |
+| Release assets | PDF, LaTeX source archive and reproducibility archive rebuilt; `SHA256SUMS` regenerated from the new bytes |
+| Reproducibility archive | ZIP CRC checks pass; tests pass after extraction to a separate directory |
+| Social preview | 1280×640 PNG verified (under 1 MB), committed and attached to the release; the repository setting itself is web-UI only |
+| Publication | Repository public; `v0.1.0` published as a prerelease; no acceptance claim |
 | DOI | None assigned or reserved; Zenodo metadata prepared, integration not enabled |
 
-The first complete successful workflow is
-[Research verification](https://github.com/Smrbruh/KSBC-RAG/actions/runs/46244448544).
-Subsequent commits receive the same workflow; inspect the latest run associated
-with the release target before publication.
+## Social preview and DOI
 
-## Concrete remaining blockers
+GitHub exposes no REST or GraphQL endpoint for the repository social-preview
+setting; it is reachable only through *Settings → Social preview* in the web UI.
+No authenticated browser session was available to this automated run, so the
+image is committed and attached to the release but the repository setting remains
+manual. This is documented rather than worked around.
 
-1. Confirm author ownership/authority for the supplied manuscript and two scripts;
-   then apply the requested licenses only to independently owned materials.
-2. Obtain author approval of the prepared PDF, repository and release notes,
-   including the preliminary funding/conflict declarations and BKT date discrepancy.
-3. Complete GitHub browser visual review and configure the supplied social-preview
-   image. Computer Use stopped because it could not confidently identify the
-   current Edge URL; no alternate UI automation was used to bypass that stop.
-4. Connect the repository owner's Zenodo account if DOI deposition is desired.
-
-GitHub HTML inspection is structural, not a screenshot-level browser review.
-The presence of math-renderer elements does not prove client-side math layout.
-Local PDF/figure reviews do not establish the live GitHub page's exact rendering.
+Zenodo integration requires the repository owner's Zenodo account. No Zenodo
+credential was available, so no deposit was attempted and no DOI was minted or
+reserved. A DOI may only be reported if Zenodo returns one.
 
 ## Known technical and scientific limits
 

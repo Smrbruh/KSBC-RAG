@@ -1,6 +1,6 @@
-# DГ¤risAI ranking artifact
+# DärisAI ranking artifact
 
-**Credit:** original DГ¤risAI contributors. **License:**
+**Credit:** original DärisAI contributors. **License:**
 [MIT](../../LICENSES/MIT-DarisAI.txt). **Revision:**
 [`8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc`](https://github.com/Nurzhigittt/project-darisai/tree/8d43dca01a0b0abcd626ea1b97f7a6eda30c29dc).
 
@@ -18,10 +18,10 @@ Labels and aliases were reviewed by the source project; they are not independent
 
 The semicolon-separated CSV stores comma-separated integer IDs. Empty ranking
 cells are legitimate empty lists; do not impute them. Relevant sets are nonempty.
-There are five method columns, each with at most four unique segment IDs (0вЂ“39).
+There are five method columns, each with at most four unique segment IDs (0–39).
 The archived `recall@4` fields are binary hits, not fractional recall.
 
 The original retrieval engines and embedding model are not rerun here. These
 records contain synthetic queries, not human-participant outcomes. Provenance
 and license notices establish the recorded permission basis; no endorsement by
-DГ¤risAI or institutional rights certification is implied.
+DärisAI or institutional rights certification is implied.

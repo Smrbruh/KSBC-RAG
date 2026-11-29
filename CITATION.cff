@@ -3,13 +3,15 @@ message: "Please cite the preliminary manuscript and separately credit the Däri
 type: software
 title: "KSBC-RAG: Research Manuscript and Mathematical Foundations"
 version: 0.1.0
+date-released: "2026-11-29"
+license: "Apache-2.0"
 authors:
   - family-names: Sotsial
     given-names: Bakdaulet
-    affiliation: "School of Cybersecurity, Astana IT University, Kazakhstan"
+    affiliation: "School of Cybersecurity, Astana IT University, Kazakhstan (group CS-2508)"
 repository-code: "https://github.com/Smrbruh/KSBC-RAG"
-url: "https://github.com/Smrbruh/KSBC-RAG"
-abstract: "Preliminary, non-peer-reviewed research manuscript, retrospective retrieval metric reanalysis, and a constructed mathematical example. The full KSBC-RAG system is proposed."
+url: "https://github.com/Smrbruh/KSBC-RAG/releases/tag/v0.1.0"
+abstract: "Preliminary, non-peer-reviewed research manuscript, retrospective retrieval metric reanalysis, and a constructed mathematical example. The full KSBC-RAG system is proposed, not implemented or experimentally validated here. Independently owned code is licensed Apache-2.0; independently owned manuscript material is licensed CC BY 4.0; reused DärisAI benchmark material remains under its upstream MIT license. No external funding. The author declares no competing interests."
 keywords:
   - retrieval-augmented-generation
   - submodular-optimization
@@ -21,6 +23,7 @@ preferred-citation:
   authors:
     - family-names: Sotsial
       given-names: Bakdaulet
+      affiliation: "School of Cybersecurity, Astana IT University, Kazakhstan (group CS-2508)"
   year: 2026
   url: "https://github.com/Smrbruh/KSBC-RAG"
-  notes: "Preliminary research manuscript; not peer-reviewed. Group CS-2508. No DOI assigned."
+  notes: "Preliminary research manuscript; not peer-reviewed. Group CS-2508. No DOI assigned. Distributed under CC BY 4.0; reused DärisAI material remains MIT."
