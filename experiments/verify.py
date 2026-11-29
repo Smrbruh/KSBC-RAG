@@ -20,6 +20,9 @@ def verify():
     maintained = (ROOT / 'paper/main.tex').read_text(encoding='utf-8')
     assert maintained == original.replace('\\clearpage', '% Layout-only revision: avoid an orphan declarations page before references.\n\\par\\bigskip')
     csv_rows = load(ROOT / 'datasets/darisai/retrieval_rows.csv')
+    provenance = json.loads((ROOT / 'datasets/darisai/provenance.json').read_text(encoding='utf-8'))
+    for filename, digest in provenance['files'].items():
+        assert hashlib.sha256((ROOT / 'datasets/darisai' / filename).read_bytes()).hexdigest() == digest, filename
     json_rows = load(ROOT / 'datasets/darisai/retrieval-final.json')
     assert len(csv_rows) == len(json_rows) == 30
     assert len({r['id'] for r in csv_rows}) == 30

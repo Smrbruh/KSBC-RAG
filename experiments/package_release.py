@@ -13,7 +13,7 @@ if not pdf.exists():
 shutil.copyfile(pdf, out / 'KSBC-RAG-v0.1.0.pdf')
 
 
-def archive(name, paths):
+def archive(name, paths, readme=None):
     with zipfile.ZipFile(out / name, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in sorted(set(paths)):
             if not p.is_file() or '__pycache__' in p.parts or p.suffix == '.pyc':
@@ -22,11 +22,17 @@ def archive(name, paths):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info, p.read_bytes())
+        if readme is not None:
+            info = zipfile.ZipInfo('README.md', (2026, 11, 29, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, readme.encode('utf-8'))
 
 
 common = [root / x for x in ('LICENSE', 'NOTICE', 'CITATION.cff', 'README.md')]
 common += list((root / 'LICENSES').rglob('*'))
-archive('KSBC-RAG-v0.1.0-latex.zip', common + list((root / 'paper').rglob('*')) + list((root / 'docs').rglob('*')))
+archive('KSBC-RAG-v0.1.0-latex.zip', [p for p in common if p.name != 'README.md'] + [root / 'paper/main.tex', root / 'docs/LICENSING.md'],
+        '# KSBC-RAG — LaTeX source\n\nBakdaulet Sotsial, School of Cybersecurity, Astana IT University, Kazakhstan; CS-2508.\n\nPreliminary research manuscript; not peer-reviewed. This is a private release candidate.\n\nAll figures and bibliography entries are embedded in [paper/main.tex](paper/main.tex).\nWith Tectonic 0.17.0 installed, run `tectonic paper/main.tex` from this directory.\nThe first build requires network access for TeX packages. Output: paper/main.pdf.\n\nThe source has one layout-only revision from the supplied archive: remove the forced\npage break before references. Scientific content is unchanged.\n\nLicensing authority is pending; read [LICENSE](LICENSE), [NOTICE](NOTICE),\nand the [rights audit](docs/LICENSING.md). Benchmark attribution remains MIT.\n\nFor experiments and the complete provenance audit, use the accompanying reproducibility\narchive or [repository](https://github.com/Smrbruh/KSBC-RAG).\n')
 paths = common + [root / '.zenodo.json']
 for folder in ('paper', 'research', 'experiments', 'datasets', 'results', 'docs', 'tests', '.github'):
     paths += list((root / folder).rglob('*'))

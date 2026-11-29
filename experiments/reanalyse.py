@@ -4,9 +4,9 @@ from pathlib import Path
 from statistics import mean
 METHODS=['dense','lexical','hybrid','hybrid_no_expansion','hybrid_temporal']
 def load(path):
-    if path.suffix=='.json': return json.loads(path.read_text())['retrieval']['rows']
+    if path.suffix=='.json': return json.loads(path.read_text(encoding='utf-8'))['retrieval']['rows']
     def ids(s): return [int(x) for x in s.split(',') if x]
-    with path.open() as f:
+    with path.open(encoding='utf-8', newline='') as f:
         return [dict(id=r['id'], language=r['language'], split=r['split'], relevant=ids(r['relevant']),top4={m:ids(r[m]) for m in METHODS}) for r in csv.DictReader(f,delimiter=';')]
 def measures(r,m):
     gold=set(r['relevant']); pred=r['top4'][m][:4]; hits=len(gold.intersection(pred))

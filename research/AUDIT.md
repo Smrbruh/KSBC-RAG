@@ -12,7 +12,8 @@ the ZIP digest, are recorded in [original-manifest.json](original-manifest.json)
 The maintained manuscript has one layout-only edit: replace the forced page
 break before references, preventing a nearly empty declarations page. Scientific
 content, authorship, equations, citations and numerical claims are preserved.
-The reanalysis script's default data path is adapted to the repository layout.
+The reanalysis script's default data path is adapted to the repository layout,
+and UTF-8 reads are explicit for portable multilingual JSON handling.
 The worked-example script is unchanged. The working CSV corrects ret-03 lexical
 rank 4 from segment 11 to 15, matching upstream. Neither segment is relevant to
 that query, so Hit@4, Recall@4 and MRR@4 remain unchanged. The supplied CSV is

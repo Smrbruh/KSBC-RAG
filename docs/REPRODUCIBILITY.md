@@ -21,6 +21,12 @@ Finite tests supplement the analytical proof; they do not prove the general theo
 
 ## Figures
 
+Plot regeneration requires Python 3.11+ (CI uses 3.12). The complete local
+plotting environment is recorded in `research/figure-environment.txt`; direct
+dependencies are pinned in the installation file. Transitive dependencies are
+recorded rather than enforced across platforms, so image bytes are not guaranteed
+identical on a different system even though numeric plot coordinates are.
+
 ```sh
 python -m pip install -r experiments/requirements-figures.txt
 python experiments/make_figures.py
@@ -47,8 +53,8 @@ python experiments/build_paper.py
 The first build downloads TeX packages from the Tectonic bundle and needs network
 access. The bundle is cached by Tectonic; this is not an air-gapped or bitwise
 reproducible toolchain. Record compiler and bundle details for archival rebuilds.
-An alternative TeX Live command is `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build paper/main.tex`.
-This alternative is provided for convenience; CI uses Tectonic.
+The supplied archive also mentions TeX Live/Overleaf; those alternate build
+environments were not exercised in this audit. The verified path uses Tectonic.
 
 `build/main.pdf` is the rebuilt manuscript. `paper/KSBC-RAG.pdf` is the reviewed
 repository PDF; the unmodified supplied PDF remains in `research/original/`.

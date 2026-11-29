@@ -4,6 +4,7 @@ from statistics import mean
 import json
 import math
 import html
+import xml.etree.ElementTree as ET
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -34,7 +35,21 @@ def svg_diagram(theme, name, title, subtitle, body, height):
 <style>text{{font-family:Arial,Helvetica,sans-serif;fill:{fg}}}.muted{{fill:{muted}}}.box{{fill:{panel};stroke:{line};stroke-width:1.2}}.arrow{{fill:none;stroke:{blue};stroke-width:1.6;marker-end:url(#arrow)}}.label{{font-size:16px}}.small{{font-size:13px}}</style>
 <text x="40" y="42" font-size="22" font-weight="600">{html.escape(title)}</text>
 <text x="40" y="69" class="muted label">{html.escape(subtitle)}</text>'''
-    (ASSETS / f'{name}-{theme}.svg').write_text(head + body + '</svg>\n', encoding='utf-8')
+    # Inline presentation attributes also work in scientific PDF/SVG importers
+    # that do not implement embedded CSS stylesheets.
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    document = ET.fromstring(head + body + '</svg>')
+    styles = {'muted': {'fill': muted}, 'box': {'fill': panel, 'stroke': line, 'stroke-width': '1.2'},
+              'arrow': {'fill': 'none', 'stroke': blue, 'stroke-width': '1.6', 'marker-end': 'url(#arrow)'},
+              'label': {'font-size': '16'}, 'small': {'font-size': '13'}}
+    for element in document.iter():
+        if element.tag.endswith('}text'):
+            element.set('font-family', 'Arial,Helvetica,sans-serif')
+            element.set('fill', fg)
+        for class_name in element.get('class', '').split():
+            for key, value in styles.get(class_name, {}).items():
+                element.set(key, value)
+    (ASSETS / f'{name}-{theme}.svg').write_text(ET.tostring(document, encoding='unicode') + '\n', encoding='utf-8', newline='\n')
 
 
 def palette(theme):
